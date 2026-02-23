@@ -1,12 +1,12 @@
 # Developer Guide: Plugin Contract (Mnemosyne-RPC)
 
-Mnemosyne può essere esteso tramite worker esterni che comunicano tramite il protocollo **Mnemosyne-RPC** su HTTP.
+Mnemosyne can be extended through external workers communicating via the **Mnemosyne-RPC** protocol over HTTP.
 
-## Ciclo di Vita del Worker
+## Worker Lifecycle
 
-### 1. Registrazione
+### 1. Registration
 
-All'avvio, un worker deve registrarsi presso il Gateway:
+Upon startup, a worker must register with the Gateway:
 `POST /register`
 
 ```json
@@ -17,13 +17,13 @@ All'avvio, un worker deve registrarsi presso il Gateway:
 }
 ```
 
-### 2. Pubblicazione Eventi (Pub/Sub)
+### 2. Event Publishing (Pub/Sub)
 
-Il Gateway pubblica eventi quando succedono fatti rilevanti nel Connectome. I worker iscritti ricevono un webhook al loro endpoint.
+The Gateway publishes events when significant facts occur in the Connectome. Subscribed workers receive a webhook at their endpoint.
 
 ### 3. Enrichment & Feedback
 
-Il worker elabora il dato (es: usa un LLM per estrarre fatti da una Observation) e restituisce il risultato al Gateway:
+The worker processes the data (e.g., uses an LLM to extract facts from an Observation) and returns the result to the Gateway:
 `POST /enrich`
 
 ```json
@@ -36,9 +36,9 @@ Il worker elabora il dato (es: usa un LLM per estrarre fatti da una Observation)
 
 ## Best Practices
 
-- **Resilienza**: Il Gateway riproverà a contattare il worker in caso di timeout.
-- **Idempotenza**: Assicurati che processare lo stesso evento due volte non crei duplicati nel grafo.
-- **Filtri di Scope**: I worker devono rispettare lo scope inviato nel payload dell'evento.
+- **Resilience**: The Gateway will retry contacting the worker in case of timeout.
+- **Idempotency**: Ensure that processing the same event twice does not create duplicates in the graph.
+- **Scope Filters**: Workers must respect the scope sent in the event payload.
 
 ---
 [🏠 Home](Home) | [[Dev_Architecture_Overview]]

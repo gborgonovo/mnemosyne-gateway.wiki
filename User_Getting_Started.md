@@ -1,27 +1,27 @@
 # User Guide: Getting Started
 
-Benvenuto in Mnemosyne. Questa guida ti aiuterà a configurare il tuo partner cognitivo locale in pochi minuti.
+Welcome to Mnemosyne. This guide will help you set up your local cognitive partner in a few minutes.
 
-## 🛠️ Prerequisiti
+## 🛠️ Prerequisites
 
-Prima di iniziare, assicurati di avere installato:
+Before starting, ensure you have the following installed:
 
 1. **Python 3.10+**
-2. **Docker** (per Neo4j)
-3. **Ollama** (opzionale, per inferenza LLM locale)
+2. **Docker** (for Neo4j)
+3. **Ollama** (optional, for local LLM inference)
 
-## ⚡ Installazione Rapida
+## ⚡ Quick Setup
 
-### 1. Clona il Repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/gborgonovo/mnemosyne-gateway.git
 cd mnemosyne-gateway
 ```
 
-### 2. Configura il Database (Neo4j)
+### 2. Configure the Database (Neo4j)
 
-Mnemosyne usa Neo4j come memoria a grafo. Avvialo tramite Docker:
+Mnemosyne uses Neo4j as its graph memory. Start it via Docker:
 
 ```bash
 docker run -d --name mnemosyne-db -p 7474:7474 -p 7687:7687 \
@@ -29,7 +29,7 @@ docker run -d --name mnemosyne-db -p 7474:7474 -p 7687:7687 \
 neo4j:latest
 ```
 
-### 3. Setup Ambiente Python
+### 3. Setup Environment
 
 ```bash
 python3 -m venv .venv
@@ -37,25 +37,25 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## 🚀 Avvio del Sistema
+## 🚀 Running the System
 
-Mnemosyne è un sistema distribuito che include il Gateway e diversi Worker in background. Per avviare tutto in modo sicuro ed efficiente:
+Mnemosyne is a distributed system including a Gateway and several background Workers. To start everything safely and efficiently:
 
 ```bash
-# Avvia Gateway, LLMWorker e BriefingWorker
+# Starts Gateway, LLMWorker, and BriefingWorker
 ./scripts/start.sh
 ```
 
-Per fermare il sistema:
+To stop the system:
 
 ```bash
 ./scripts/stop.sh
 ```
 
-## 🚦 Verifica dello Stato
+## 🚦 Check Status
 
-Puoi verificare che tutto sia operativo aprendo il browser alla pagina di stato del Gateway:
+You can verify that everything is running by opening the Gateway status page in your browser:
 [http://localhost:4001/status](http://localhost:4001/status)
 
 ---
-*Ora che il sistema è attivo, impara a usarlo tramite la [[User_Dashboard_Guide]].*
+*Now that the system is active, learn how to use it through the [[User_Dashboard_Guide]].*

@@ -1,32 +1,32 @@
-# La Ghiandola Semantica
+# The Semantic Gland
 
-Il nome **Mnemosyne** non è stato scelto per caso. Nella mitologia greca, Mnemosyne (Memoria) è la madre delle nove Muse. Senza memoria non può esserci arte, scienza o cultura.
+The name **Mnemosyne** was not chosen by chance. In Greek mythology, Mnemosyne (Memory) is the mother of the nine Muses. Without memory, there can be no art, science, or culture.
 
-## Il Mito come Architettura
+## Myth as Architecture
 
-Secondo i miti, chi consultava l'oracolo di Trofonio doveva bere da due fonti:
+According to the myths, those who consulted the Oracle of Trophonius had to drink from two springs:
 
-1. **Lete** (l'oblio): Per dimenticare le preoccupazioni umane superflue.
-2. **Mnemosyne** (la memoria): Per ricordare ciò che avrebbe appreso nell'aldilà.
+1. **Lethe** (forgetfulness): To forget the superfluous human concerns.
+2. **Mnemosyne** (memory): To remember what they would learn in the afterlife.
 
-Il nostro sistema emula questo dualismo mitologico tramite il **decadimento temporale** (oblio) e l'**attivazione semantica** (ricordo attivo).
+Our system emulates this mythological dualism through **temporal decay** (forgetting) and **semantic activation** (active remembering).
 
-## L'Ispirazione: La Ghiandola Semantica
+## Inspiration: The Semantic Gland
 
-In questa visione, l'LLM non è il centro del sistema, ma una "ghiandola specializzata" che interviene solo alla fine per dare forma al linguaggio.
+In this vision, the LLM is not the center of the system, but a "specialized gland" that intervenes only at the end to give shape to language.
 
-Il vero nucleo è il **Connectome**, un'architettura che agisce come un ponte tra:
+The true core is the **Connectome**, an architecture that acts as a bridge between:
 
-- **Dati isolati**: Informazioni statiche che diventano tessuto di conoscenza coerente.
-- **Percorso cognitivo**: L'evoluzione organica del pensiero dell'utente.
+- **Isolated Data**: Static information that becomes a coherent fabric of knowledge.
+- **Cognitive Path**: The organic evolution of the user's focus and thought process.
 
-## Verso un OS della Conoscenza
+## Toward a Knowledge OS
 
-Mnemosyne si propone come un **Knowledge OS** che media tra l'utente e il mare di intelligenza computazionale disponibile, garantendo:
+Mnemosyne aims to be a **Knowledge OS** that mediates between the user and the vast sea of available computational intelligence, ensuring:
 
-- **Sovereignty**: Conoscenza locale e privata.
-- **Relevance**: Filtrazione attiva del rumore tramite il *Semantic Firewall*.
-- **Persistence**: Obiettivi e sogni che non svaniscono nel ciclo operativo.
+- **Sovereignty**: Local and private knowledge.
+- **Relevance**: Active filtering of noise via the *Semantic Firewall*.
+- **Persistence**: Goals and dreams that do not vanish in the operational cycle.
 
 ---
-*Per i dettagli tecnici su come questa ghiandola opera sul grafo, vedi [[Theory_Liquid_Graph]].*
+*For technical details on how this gland operates on the graph, see [[Theory_Liquid_Graph]].*

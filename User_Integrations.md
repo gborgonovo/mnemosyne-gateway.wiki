@@ -1,20 +1,20 @@
 # User Guide: Integrations
 
-Mnemosyne è progettato per essere un middleware "headless". Questo significa che puoi usarlo come memoria per molti altri agenti AI.
+Mnemosyne is designed to be a "headless" middleware. This means you can use it as memory for many other AI agents.
 
 ## 🤖 OpenClaw Integration
 
-OpenClaw può usare Mnemosyne tramite il protocollo **MCP** o lo **HTTP Bridge**.
+OpenClaw can use Mnemosyne via the **MCP** protocol or the **HTTP Bridge**.
 
-### Metodo HTTP Bridge (Skill)
+### HTTP Bridge Method (Skill)
 
-1. Copia `integrations/openclaw/` nella cartella skill di OpenClaw.
-2. Assicurati che il Gateway di Mnemosyne sia attivo sulla porta 4001.
-3. OpenClaw userà i tool `add`, `query` e `briefing` per interagire con il tuo grafo.
+1. Copy `integrations/openclaw/` to the OpenClaw skills folder.
+2. Ensure the Mnemosyne Gateway is active on port 4001.
+3. OpenClaw will use the `add`, `query`, and `briefing` tools to interact with your graph.
 
-### Metodo MCP (Configurazione Diretta)
+### MCP Method (Direct Configuration)
 
-Aggiungi Mnemosyne come server MCP nel tuo client (es. Claude Desktop o OpenClaw):
+Add Mnemosyne as an MCP server in your client (e.g., Claude Desktop or OpenClaw):
 
 ```json
 {
@@ -29,19 +29,19 @@ Aggiungi Mnemosyne come server MCP nel tuo client (es. Claude Desktop o OpenClaw
 
 ## 🌐 Open WebUI Integration
 
-Puoi iniettare la memoria di Mnemosyne direttamente nelle tue chat di Open WebUI.
+You can inject Mnemosyne's memory directly into your Open WebUI chats.
 
-1. Vai in **Workspace -> Functions**.
-2. Crea una nuova funzione incollando il contenuto di `integrations/open_webui/mnemosyne_function.py`.
-3. Attiva il filtro nelle impostazioni del modello.
-4. Ogni messaggio verrà arricchito dai "temi caldi" estratti da Mnemosyne.
+1. Go to **Workspace -> Functions**.
+2. Create a new function by pasting the content of `integrations/open_webui/mnemosyne_function.py`.
+3. Activate the filter in the model settings.
+4. Every message will be enriched with "hot topics" extracted from Mnemosyne.
 
-## 🛡️ Knowledge Scopes: Privacy al centro
+## 🛡️ Knowledge Scopes: Privacy-First
 
-Ricorda che puoi differenziare la visibilità:
+Remember that you can differentiate visibility:
 
-- **Public**: Dati accessibili a tutti gli agenti esterni.
-- **Private**: I tuoi dati sensibili, accessibili solo tramite client autorizzati o Dashboard locale.
+- **Public**: Data accessible to all external agents.
+- **Private**: Your sensitive data, accessible only via authorized clients or the local Dashboard.
 
 ---
-*Per i dettagli tecnici sull'architettura, consulta la [[Dev_Architecture_Overview]].*
+*For technical architecture details, see [[Dev_Architecture_Overview]].*

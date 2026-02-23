@@ -1,29 +1,29 @@
 # Developer Guide: Gateway FastAPI
 
-Il Gateway è il ponte tra il Connectome e il mondo esterno. Implementa un set di API REST e funge da hub per il protocollo **Mnemosyne-RPC**.
+The Gateway is the bridge between the Connectome and the outside world. It implements a set of REST APIs and serves as the hub for the **Mnemosyne-RPC** protocol.
 
-## Funzioni Principali
+## Main Functions
 
-- **Bridge HTTP**: Espone endpoint per aggiungere osservazioni, ingestire documenti e interrogare il grafo.
-- **Privacy Enforcement**: Filtra ogni query al database applicando la logica dei *Knowledge Scopes* (Public, Internal, Private).
-- **Event Orchestrator**: Notifica i worker registrati quando avvengono cambiamenti significativi nel grafo (es: `NODE_ENERGIZED`).
+- **HTTP Bridge**: Exposes endpoints for adding observations, ingesting documents, and querying the graph.
+- **Privacy Enforcement**: Filters every database query by applying the *Knowledge Scopes* logic (Public, Internal, Private).
+- **Event Orchestrator**: Notifies registered workers when significant changes occur in the graph (e.g., `NODE_ENERGIZED`).
 
-## Endpoint Chiave
+## Key Endpoints
 
-### Processo Input
+### Input Process
 
 `POST /process_input`
-Riceve testo grezzo, lo salva in una Observation e risponde immediatamente, delegando l'arricchimento alla Knowledge Queue.
+Receives raw text, saves it as an Observation, and responds immediately, delegating enrichment to the Knowledge Queue.
 
-### Ingestione Documenti
+### Document Ingestion
 
 `POST /ingest`
-Gestisce file di grandi dimensioni tramite *Heuristic Chunking*. Archivia il file fisicamente e lancia il processo di scansione semantica in background.
+Handles large files via *Heuristic Chunking*. Archives the file physically and launches the semantic scanning process in the background.
 
 ### Briefing & Search
 
-- `GET /briefing`: Restituisce i temi caldi correnti.
-- `GET /search`: Esegue ricerche semantiche e strutturali nel grafo.
+- `GET /briefing`: Returns the current hot topics.
+- `GET /search`: Performs semantic and structural searches in the graph.
 
 ---
-*Per approfondire il modello dei dati sottostante, vedi [[Dev_Graph_Schema]].*
+*To dive deeper into the underlying data model, see [[Dev_Graph_Schema]].*

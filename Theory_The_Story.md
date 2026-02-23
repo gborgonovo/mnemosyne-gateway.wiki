@@ -1,31 +1,31 @@
-# La Storia di Mnemosyne
+# The Story of Mnemosyne
 
-Benvenuto nel cuore pulsante di questo progetto. Mnemosyne non è nata in un laboratorio, ma da una lacuna pragmatica incontrata durante la ristrutturazione di una casa in campagna destinata a diventare un B&B.
+Welcome to the heart of this project. Mnemosyne was not born in a lab, but from a pragmatic gap encountered during the renovation of a countryside house destined to become a B&B.
 
-## 1. Il Sogno e la Lacuna
+## 1. The Dream and the Gap
 
-Il classico "botta e risposta" con i modelli linguistici (LLM) soffre di una forma di **amnesia procedurale**. Ogni sessione è un ricominciare da zero. Mnemosyne nasce per colmare questo vuoto, trasformando l'AI da un tool reattivo a un **partner cognitivo**.
+The classic "back and forth" with Large Language Models (LLMs) suffers from a form of **procedural amnesia**. Every session is a restart from scratch. Mnemosyne was born to fill this void, transforming the AI from a reactive tool into a **cognitive partner**.
 
-L'obiettivo era creare un sistema capace di:
+The goal was to create a system capable of:
 
-- **Continuità di pensiero** attraverso le settimane.
-- **Memoria storica** delle decisioni prese.
-- **Iniziativa proattiva**, offrendo spunti quando "sentiti" come rilevanti dal contesto.
+- **Continuity of thought** across weeks.
+- **Historical memory** of decisions made.
+- **Proactive initiative**, offering insights when "felt" as relevant by the context.
 
 ## 2. Mnemosyne vs The Butler
 
-Per realizzare questa visione, il sistema è diviso in due entità:
+To realize this vision, the system is divided into two entities:
 
-- **Mnemosyne (Il Cervello Silente)**: L'infrastruttura. Un grafo relazionale (*Connectome*) basato su Neo4j che gestisce il calore semantico e i collegamenti.
-- **The Butler (La Voce)**: Il layer relazionale. La personalità che traduce lo stato del grafo in interazioni umane, agendo come server MCP o via Gateway.
+- **Mnemosyne (The Silent Brain)**: The infrastructure. A relational graph (*Connectome*) based on Neo4j that manages semantic heat and connections.
+- **The Butler (The Voice)**: The relational layer. The personality that translates the state of the graph into human interactions, acting as an MCP server or via the Gateway.
 
-## 3. Dall'App al Middleware
+## 3. From App to Middleware
 
-Inizialmente concepito come monolite, Mnemosyne si è evoluto in un **Cognitive Middleware Headless**. È un ecosistema distribuito dove:
+Initially conceived as a monolith, Mnemosyne has evolved into a **Headless Cognitive Middleware**. It is a distributed ecosystem where:
 
-- Un **Gateway (FastAPI)** coordina il traffico.
-- Dei **Workers** asincroni estraggono fatti e generano briefing.
-- Una **Knowledge Queue** assicura che il sistema possa "pensare" senza bloccare la conversazione.
+- A **Gateway (FastAPI)** coordinates traffic.
+- Asynchronous **Workers** extract facts and generate briefings.
+- A **Knowledge Queue** ensures the system can "think" without blocking the conversation.
 
 ---
-*Questa narrazione riflette la visione del progetto a Febbraio 2026. Per approfondire la filosofia del nome, consulta la [[Theory_Ghiandola_Semantica]].*
+*This narrative reflects the project vision as of February 2026. For more on the philosophy of the name, see [[Theory_Ghiandola_Semantica]].*

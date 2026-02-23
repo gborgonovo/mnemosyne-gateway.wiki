@@ -1,35 +1,35 @@
 # Welcome to the Mnemosyne Wiki
 
-Mnemosyne è il tuo **Partner Cognitivo Distribuito**. Non è un semplice database, ma un'estensione della tua mente che impara, ricorda e agisce in modo proattivo.
+Mnemosyne is your **Distributed Cognitive Partner**. More than a database, it is an extension of your mind that learns, remembers, and acts proactively.
 
-Questa documentazione è organizzata per aiutarti a navigare tra la visione filosofica del progetto e i dettagli tecnici dell'implementazione.
+This documentation is organized to help you navigate between the philosophical vision of the project and the technical details of its implementation.
 
-## 🗺️ Mappa della Documentazione
+## 🗺️ Documentation Map
 
 ### 🧠 [Theory & Vision](Theory_The_Story)
 
-Scopri il "perché" dietro Mnemosyne.
+Discover the "why" behind Mnemosyne.
 
-- **[[Theory_The_Story]]**: La genesi del partner cognitivo.
-- **[[Theory_Ghiandola_Semantica]]**: Il cuore del whitepaper e la visione del futuro.
-- **[[Theory_Liquid_Graph]]**: Come funziona il modello dell'attenzione e il Grafo Liquido.
+- **[[Theory_The_Story]]**: The genesis of the cognitive partner.
+- **[[Theory_Ghiandola_Semantica]]**: The core whitepaper and future vision.
+- **[[Theory_Liquid_Graph]]**: How the Attention Model and the Liquid Graph work.
 
 ### 🚀 [User Guide](User_Getting_Started)
 
-Tutto ciò che ti serve per iniziare a usare Mnemosyne oggi.
+Everything you need to start using Mnemosyne today.
 
-- **[[User_Getting_Started]]**: Installazione e primo avvio.
-- **[[User_Dashboard_Guide]]**: Come usare la dashboard Streamlit.
-- **[[User_Integrations]]**: Collegare Mnemosyne a OpenClaw, Open WebUI e altri agenti.
+- **[[User_Getting_Started]]**: Installation and first run.
+- **[[User_Dashboard_Guide]]**: How to use the Streamlit Dashboard.
+- **[[User_Integrations]]**: Connecting Mnemosyne to OpenClaw, Open WebUI, and other agents.
 
 ### 🛠️ [Developer Guide](Dev_Architecture_Overview)
 
-Per chi vuole guardare sotto il cofano o estendere il sistema.
+For those who want to look under the hood or extend the system.
 
-- **[[Dev_Architecture_Overview]]**: Panoramica dei componenti core.
-- **[[Dev_Gateway_FastAPI]]**: Dettagli sul bridge HTTP distribuito.
-- **[[Dev_Graph_Schema]]**: Documentazione del database Neo4j (Micro-Types e Relazioni).
-- **[[Dev_Plugin_Contract]]**: Come scrivere nuovi worker e plugin tramite Mnemosyne-RPC.
+- **[[Dev_Architecture_Overview]]**: Overview of core components.
+- **[[Dev_Gateway_FastAPI]]**: Details on the distributed HTTP bridge.
+- **[[Dev_Graph_Schema]]**: Documentation of the Neo4j database (Micro-Types and Relationships).
+- **[[Dev_Plugin_Contract]]**: How to write new workers and plugins via Mnemosyne-RPC.
 
 ---
-> *"Mnemosyne non è solo archiviazione; è l'inizio di una collaborazione tra uomo e macchina."*
+> *"Mnemosyne is not just storage; it is the beginning of a collaboration between human and machine."*

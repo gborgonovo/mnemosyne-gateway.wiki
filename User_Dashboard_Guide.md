@@ -1,39 +1,39 @@
 # User Guide: Dashboard Guide
 
-La Dashboard di Mnemosyne è il pannello di controllo della tua mente estesa. Puoi accedervi avviando Streamlit:
+The Mnemosyne Dashboard is the control panel for your extended mind. You can access it by running Streamlit:
 
 ```bash
 ./.venv/bin/streamlit run interface/app.py
 ```
 
-## 🕸️ Tab Connectome (Graph Visualizer)
+## 🕸️ Connectome Tab (Graph Visualizer)
 
-In questa sezione esplori graficamente la tua memoria.
+In this section, you can graphically explore your memory.
 
-- **Search**: Inserisci un nodo (es: "Progetto Casa") per centrare il grafo. Vedrai le connessioni semantiche e la forza dei legami.
-- **Dynamics**: I nodi più "caldi" (attivi) sono quelli di cui parli più spesso o che hanno scadenze imminenti.
+- **Search**: Enter a node name (e.g., "House Project") to center the graph. You will see semantic connections and link strengths.
+- **Dynamics**: The "hottest" (most active) nodes are those you speak about most often or that have upcoming deadlines.
 
-## 💬 Tab Chat
+## 💬 Chat Tab
 
-Interagisci direttamente con **The Butler**.
+Interact directly with **The Butler**.
 
-- Le tue parole vengono processate e salvate automaticamente nel grafo.
-- Il Butler usa il contesto attivo del Connectome per darti risposte pertinenti e personalizzate.
+- Your words are processed and automatically saved in the graph.
+- The Butler uses the active context from the Connectome to provide relevant and personalized responses.
 
-## 🧹 Tab Gardener
+## 🧹 Gardener Tab
 
-Il Giardiniere si occupa della pulizia del grafo.
+The Gardener takes care of graph hygiene.
 
-- **Merge Suggeriti**: Se il sistema trova doppioni (es: "B&B" e "Bed and Breakfast"), ti chiederà se vuoi fonderli.
-- **Maintenance**: Un clic per aggiornare le scadenze e applicare il decadimento temporale (oblio) alle informazioni vecchie.
+- **Suggested Merges**: If the system finds duplicates (e.g., "B&B" and "Bed and Breakfast"), it will ask if you want to merge them.
+- **Maintenance**: One click to update deadlines and apply temporal decay (forgetting) to old information.
 
-## 📂 Tab Documents (Document Manager)
+## 📂 Documents Tab (Document Manager)
 
-Questa è la tua anagrafe delle fonti.
+This is your registry of sources.
 
-- **Upload**: Trascina file `.txt` o `.md` per l'ingestione massiva.
-- **Archiving**: I documenti vengono salvati fisicamente in `data/storage/documents/`.
-- **Deep Delete**: Se elimini un documento, Mnemosyne rimuove sia il file fisico sia tutti i nodi associati nel grafo per non lasciare "rumore".
+- **Upload**: Drag and drop `.txt` or `.md` files for massive ingestion.
+- **Archiving**: Documents are saved physically in `data/storage/documents/`.
+- **Deep Delete**: If you delete a document, Mnemosyne removes both the physical file and all associated nodes in the graph to avoid "noise."
 
 ---
-*Vuoi usare Mnemosyne con app esterne? Vedi [[User_Integrations]].*
+*Want to use Mnemosyne with external apps? See [[User_Integrations]].*

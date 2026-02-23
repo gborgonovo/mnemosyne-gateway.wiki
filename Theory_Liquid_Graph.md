@@ -1,37 +1,37 @@
-# Il Grafo Liquido (Attention Model)
+# The Liquid Graph (Attention Model)
 
-Il cuore di Mnemosyne non è linguistico, ma topologico. Al centro del sistema c'è un **modello di attenzione su grafo** che simula il flusso del pensiero umano.
+The heart of Mnemosyne is not linguistic, but topological. At the center of the system is a **graph attention model** that simulates the flow of human thought.
 
-## Il Concetto di "Heat" (Attivazione)
+## The Concept of "Heat" (Activation)
 
-Ispirato dal paradigma *"Attention is All You Need"*, Mnemosyne solleva l'attenzione dal livello dei singoli token (parole) al livello dei concetti (nodi).
+Inspired by the *"Attention is All You Need"* paradigm, Mnemosyne elevates attention from the level of individual tokens (words) to the level of concepts (nodes).
 
-### Come funziona
+### How it works
 
-1. **Stimolazione**: Quando nomini un argomento (es: *"Mutuo"*) o carichi un documento, il relativo nodo nel Connectome "scalda".
-2. **Propagazione**: Il calore si muove lungo le relazioni (`LINKED_TO`, `DEPENDS_ON`, `EVOKES`). Se il nodo "Mutuo" è caldo, il nodo associato "B&B" inizierà a vibrare.
-3. **Soglie d'Iniziativa**: Quando un nodo supera una soglia critica, Mnemosyne capisce che quell'argomento è diventato il centro della tua attenzione e può prendere l'iniziativa.
+1. **Stimulation**: When you mention a topic (e.g., *"Mortgage"*) or upload a document, the corresponding node in the Connectome "heats up."
+2. **Propagation**: Heat moves along relationships (`LINKED_TO`, `DEPENDS_ON`, `EVOKES`). If the "Mortgage" node is hot, the associated "B&B" node will start to vibrate.
+3. **Initiative Thresholds**: When a node exceeds a critical threshold, Mnemosyne understands that the topic has become the center of your attention and can take initiative.
 
-## Il Fenomeno del Decadimento (Lete)
+## The Phenomenon of Decay (Lethe)
 
-Nulla resta caldo per sempre. Mnemosyne implementa un **Differential Decay Model**:
+Nothing stays hot forever. Mnemosyne implements a **Differential Decay Model**:
 
-- **Topic Generali**: Raffreddano velocemente per far spazio a nuovi pensieri.
-- **Goals & Tasks**: Raffreddano più lentamente, mantenendo la visione a lungo termine.
-- **Persistent Nodes**: Marcati per non raffreddare mai, rappresentando i pilastri della tua identità digitale.
+- **General Topics**: Cool down quickly to make room for new thoughts.
+- **Goals & Tasks**: Cool down more slowly, maintaining long-term vision.
+- **Persistent Nodes**: Marked to never cool down, representing the pillars of your digital identity.
 
-## Il Grafo come Entità Viva
+## The Graph as a Living Entity
 
-A differenza di un database tradizionale, il record in Mnemosyne ha una **carica energetica**. Questo trasforma il Connectome in un "Grafo Liquido" dove la forma della tua conoscenza cambia dinamicamente in base a ciò che è rilevante per te *nello specifico momento*.
+Unlike a traditional database, a record in Mnemosyne has an **energetic charge**. This transforms the Connectome into a "Liquid Graph" where the shape of your knowledge changes dynamically based on what is relevant to you *specifically at that moment*.
 
 ```mermaid
 graph TD
-    A[Soggetto/Prompt] -->|Stimola| B(Nodo Centrale)
-    B -->|Propaga Calore| C(Nodi Correlati)
-    C -->|Attivazione Soglia| D{The Butler}
-    D -->|Iniziativa| E[Briefing / Suggerimento]
-    B -.->|Decadimento Temporale| F[Oblio/Dormancy]
+    A[Subject/Prompt] -->|Stimulates| B(Central Node)
+    B -->|Propagates Heat| C(Related Nodes)
+    C -->|Threshold Activation| D{The Butler}
+    D -->|Initiative| E[Briefing / Suggestion]
+    B -.->|Temporal Decay| F[Forgetfulness/Dormancy]
 ```
 
 ---
-*Scopri come interagire con questo grafo nella [[User_Dashboard_Guide]].*
+*Discover how to interact with this graph in the [[User_Dashboard_Guide]].*
