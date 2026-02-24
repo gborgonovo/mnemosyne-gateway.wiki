@@ -1,7 +1,7 @@
 ### Theory & Vision
 
 - [[Theory_The_Story]]
-- [[Theory_Ghiandola_Semantica]]
+- [[Theory_Semantic_Gland]]
 - [[Theory_Liquid_Graph]]
 
 ### User Guide
