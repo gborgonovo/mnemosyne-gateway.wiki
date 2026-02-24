@@ -11,7 +11,7 @@ This documentation is organized to help you navigate between the philosophical v
 Discover the "why" behind Mnemosyne.
 
 - **[[Theory_The_Story]]**: The genesis of the cognitive partner.
-- **[[Theory_Ghiandola_Semantica]]**: The core whitepaper and future vision.
+- **[[Theory_Semantic_Gland]]**: The core whitepaper and future vision.
 - **[[Theory_Liquid_Graph]]**: How the Attention Model and the Liquid Graph work.
 
 ### 🚀 [User Guide](User_Getting_Started)
