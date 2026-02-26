@@ -26,4 +26,30 @@ Handles large files via *Heuristic Chunking*. Archives the file physically and l
 - `GET /search`: Performs semantic and structural searches in the graph.
 
 ---
+
+## Security & Authentication
+
+The Gateway uses an **API Key** mechanism to control access, especially when exposed to external networks.
+
+### Identity-to-Scope Mapping
+
+Authentication is managed via `config/api_keys.yaml`. Each key is tied to specific *Knowledge Scopes*:
+
+```yaml
+"service_key_123":
+  - Public
+  - Internal
+```
+
+### The `verify_api_key` Dependency
+
+All sensitive endpoints are protected by a FastAPI dependency that:
+
+1. Validates the `X-API-Key` header.
+2. Checks if requested scopes intersect with authorized scopes.
+3. Denies access (`403 Forbidden`) if no intersection is found.
+
+If `config/api_keys.yaml` is missing, the gateway enters **Open Mode**, allowing all access for local development ease.
+
+---
 *To dive deeper into the underlying data model, see [[Dev_Graph_Schema]].*

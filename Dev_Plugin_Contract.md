@@ -36,6 +36,7 @@ The worker processes the data (e.g., uses an LLM to extract facts from an Observ
 
 ## Best Practices
 
+- **Security**: If the Gateway has authentication enabled, workers must include the `X-API-Key` header in all requests (`/register`, `/enrich`).
 - **Resilience**: The Gateway will retry contacting the worker in case of timeout.
 - **Idempotency**: Ensure that processing the same event twice does not create duplicates in the graph.
 - **Scope Filters**: Workers must respect the scope sent in the event payload.

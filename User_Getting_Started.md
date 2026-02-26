@@ -57,5 +57,13 @@ To stop the system:
 You can verify that everything is running by opening the Gateway status page in your browser:
 [http://localhost:4001/status](http://localhost:4001/status)
 
+## 🛡️ Security (Optional)
+
+If you plan to access Mnemosyne from a different server or the internet:
+
+1. Create your key file: `cp config/api_keys.yaml.example config/api_keys.yaml`
+2. Edit `config/api_keys.yaml` to set your secrets.
+3. Use the header `X-API-Key: your_key` in your requests.
+
 ---
 *Now that the system is active, learn how to use it through the [[User_Dashboard_Guide]].*
