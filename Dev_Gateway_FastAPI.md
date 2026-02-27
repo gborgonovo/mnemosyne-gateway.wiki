@@ -23,7 +23,16 @@ Handles large files via *Heuristic Chunking*. Archives the file physically and l
 ### Briefing & Search
 
 - `GET /briefing`: Returns the current hot topics.
-- `GET /search`: Performs semantic and structural searches in the graph.
+- `GET /search`: Performs semantic and structural searches. Uses a **Resilient Fallback** mechanism: Exact Match -> (Optional Vector Search) -> Neo4j Full-Text (Lucene).
+
+### Universal Node CRUD (REST)
+
+The Gateway allows managing specific nodes without LLM involvement:
+
+- `GET /nodes`: List nodes, filterable by `type`.
+- `GET /nodes/{name}`: Get detailed node properties.
+- `PUT /nodes/{name}`: Upsert a node (Create or Update).
+- `DELETE /nodes/{name}`: Delete a specific node.
 
 ---
 
