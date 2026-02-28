@@ -23,7 +23,7 @@ Handles large files via *Heuristic Chunking*. Archives the file physically and l
 ### Briefing & Search
 
 - `GET /briefing`: Returns the current hot topics.
-- `GET /search`: Performs semantic and structural searches. Uses a **Resilient Fallback** mechanism: Exact Match -> (Optional Vector Search) -> Neo4j Full-Text (Lucene).
+- `GET /search`: Performs semantic and structural searches. Delegata la logica al `GraphManager` tramite il metodo `semantic_search`, che gestisce il fallback: Exact Match -> (Vector Search) -> Neo4j Full-Text.
 
 ### Universal Node CRUD (REST)
 
@@ -36,9 +36,11 @@ The Gateway allows managing specific nodes without LLM involvement:
 
 ---
 
-## Security & Authentication
+## Security & Configuration
 
-The Gateway uses an **API Key** mechanism to control access, especially when exposed to external networks.
+### Environmental Variables (`.env`)
+
+Il Gateway carica automaticamente le variabili d'ambiente dal file `.env` all'avvio (tramite `python-dotenv`). Questo permette di gestire in modo sicuro configurazioni sensibili come `OPENAI_API_KEY` senza includerle nei file YAML di versione.
 
 ### Identity-to-Scope Mapping
 
@@ -50,13 +52,7 @@ Authentication is managed via `config/api_keys.yaml`. Each key is tied to specif
   - Internal
 ```
 
-### The `verify_api_key` Dependency
-
-All sensitive endpoints are protected by a FastAPI dependency that:
-
-1. Validates the `X-API-Key` header.
-2. Checks if requested scopes intersect with authorized scopes.
-3. Denies access (`403 Forbidden`) if no intersection is found.
+### Open Mode
 
 If `config/api_keys.yaml` is missing, the gateway enters **Open Mode**, allowing all access for local development ease.
 

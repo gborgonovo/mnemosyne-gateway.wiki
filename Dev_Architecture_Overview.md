@@ -25,5 +25,14 @@ graph LR
     GW -.->|Sends Context| User
 ```
 
+## Network Distribution
+
+Mnemosyne is a multi-port environment:
+
+- **4001**: **Main Gateway** (FastAPI)
+- **8501**: **Dashboard** (Streamlit)
+- **7687/7474**: **Neo4j** (Bolt / Browser)
+- **11434**: **LLM Backend** (Ollama)
+
 ---
 *For details on the communication protocol, see [[Dev_Gateway_FastAPI]].*

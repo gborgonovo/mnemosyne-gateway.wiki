@@ -24,7 +24,9 @@ This document provides a technical overview of the python modules and workers th
   - `_fuzzy_link_chunk(chunk_name, text, alias_map)`: Performs selective fuzzy matching to link chunks to existing Entities/Topics.
   - `get_all_aliases(scopes)`: Retrieves a mapping of aliases/names for fuzzy matching.
   - `create_fulltext_index()`: [NEW] Initializes the Neo4j Lucene index for search fallback.
-  - `search_nodes_fulltext(text, scopes, limit)`: [NEW] Performs high-speed fuzzy search across all text properties of nodes.
+  - `search_nodes_fulltext(text, scopes, limit)`: Performs high-speed fuzzy search across all text properties of nodes.
+  - `semantic_search(query, llm_provider, scopes, limit)`: [NEW] Orchestrates the 3-layer search strategy (Exact -> Vector -> Full-text).
+  - `_extract_primary_type(labels)`: [NEW] Dynamic helper to identify the main type of a node by filtering out scope and administrative labels.
 
 ### 1.2 `attention.py` (The Metabolic Engine)
 

@@ -32,10 +32,37 @@ neo4j:latest
 ### 3. Setup Environment
 
 ```bash
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
+
+### 4. Configuration & Secrets
+
+Mnemosyne uses a hybrid configuration system:
+
+1. **`config/settings.yaml`**: Main system architecture and thresholds.
+2. **`.env`**: (Optional) Sensitive keys like `OPENAI_API_KEY`.
+
+**Set up your secrets**:
+
+```bash
+echo "OPENAI_API_KEY=your_key_here" > .env
+```
+
+### 5. LLM Provider Modes
+
+Mnemosyne supporta 4 diverse modalità per i provider LLM (configurabili separatamente per `butler` e `embeddings` in `settings.yaml`):
+
+| Modalità | Descrizione | Requisiti |
+| :--- | :--- | :--- |
+| **`mock`** | Ideale per test e sviluppo veloce. Restituisce risposte predefinite e vettori deterministici senza chiamare nessuna AI esterna. | Nessuno. |
+| **`ollama`** | Esecuzione locale tramite Ollama. Massima privacy e nessun costo. | Ollama installato e model pulled (es. `ollama pull qwen2.5-coder`). |
+| **`openai`** | Utilizzo dell'API ufficiale di OpenAI. Massima potenza e zero carico locale. | `OPENAI_API_KEY` configurata nel file `.env`. |
+| **`remote`** | Connessione a qualsiasi endpoint compatibile con OpenAI (es. DeepSeek, vLLM, Azure). | Un `base_url` valido e l'eventuale API Key corrispondente. |
+
+**Enable Vector Search**:
+La ricerca semantica è ora gestita dal blocco `llm.embeddings`. Assicurati che `enabled: true` sia presente e che il provider scelto sia correttamente configurato.
 
 ## 🚀 Running the System
 
