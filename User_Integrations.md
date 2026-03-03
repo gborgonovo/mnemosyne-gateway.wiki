@@ -29,12 +29,19 @@ Add Mnemosyne as an MCP server in your client (e.g., Claude Desktop or OpenClaw)
 
 ## 🌐 Open WebUI Integration
 
-You can inject Mnemosyne's memory directly into your Open WebUI chats.
+You can inject Mnemosyne's memory directly into your Open WebUI chats and allow the AI to learn from the conversation.
 
 1. Go to **Workspace -> Functions**.
 2. Create a new function by pasting the content of `integrations/open_webui/mnemosyne_function.py`.
-3. Activate the filter in the model settings.
-4. Every message will be enriched with "hot topics" extracted from Mnemosyne.
+3. Activate the filter for your models.
+4. Configure the **Valves** in the function settings:
+   - `Mnemosyne Url`: The URL of your Mnemosyne Gateway (default: `http://host.docker.internal:4001`).
+   - `Enable Search`: If enabled, every message will be enriched with "hot topics" and specific memories extracted from Mnemosyne.
+   - `Enable Learning`: If enabled, the system will save memories when the designated tag is detected.
+   - `Memo Tag`: The tag used to trigger memory saving (default: `#memo`).
+5. **Usage**:
+   - **Context**: The AI automatically receives relevant context from Mnemosyne before answering.
+   - **Learning**: If you or the AI type `#memo` (or your custom tag) in the chat, the conversation snippet is automatically sent to Mnemosyne to form a new memory.
 
 ## 🛡️ Knowledge Scopes: Privacy-First
 
