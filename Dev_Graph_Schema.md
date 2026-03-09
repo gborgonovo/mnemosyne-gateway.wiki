@@ -19,6 +19,11 @@ All relationships are weighted and influence heat propagation:
 - `DEPENDS_ON`: Structural blocks or prerequisites.
 - `CONTAINS`: Hierarchical relationship (e.g., Document -> Chunk).
 - `MENTIONED_IN`: Links an entity to an Observation or Chunk.
+- `PART_OF`: Organizational hierarchy (e.g., Team -> Lab). [NEW]
+- `MANAGES`: Ownership and management (e.g., Lab -> Project). [NEW]
+- `HAS_MEMBER`: Personnel membership (e.g., Team -> Person). [NEW]
+- `REQUIRES`: Functional dependency (e.g., Task -> Resource). [NEW]
+- `RELATED_TO`: Conceptual or semantic similarity. [NEW]
 
 ## Example Schema (Cypher)
 

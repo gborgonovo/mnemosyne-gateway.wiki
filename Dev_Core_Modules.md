@@ -8,7 +8,7 @@ This document provides a technical overview of the python modules and workers th
 
 ### 1.1 `graph_manager.py` (The Connectome Interface)
 
-**Purpose**: Manages all direct interactions with the Neo4j graph database. È ora rigorosamente **LLM-Free**, occupandosi solo della gestione dei nodi, delle relazioni e del filtraggio degli Scopes.
+**Purpose**: Manages all direct interactions with the Neo4j graph database. It is now strictly **LLM-Free**, handling only node management, relationships, and Scope filtering.
 
 - **Main Class**: `GraphManager`
 - **Key Methods**:
@@ -51,31 +51,35 @@ This document provides a technical overview of the python modules and workers th
 
 ## 2. Butler Layer (`/butler`)
 
-Il package `butler/` contiene la logica relazionale e perceptiva che un tempo risiedeva nel core.
+The `butler/` package contains the relational and perceptive logic that previously resided in the core.
 
 ### 2.1 `perception.py` (The Input Gateway)
 
-**Purpose**: Gestisce l'integrazione iniziale delle osservazioni. Crea il nodo `Observation` e mette in coda il caricamento per l'arricchimento asincrono.
+**Purpose**: Handles initial integration of observations and entities.
+
+- **Key Methods**:
+  - `create_observation(text, scope)`: Creates an episodic memory anchor.
+  - `integrate_entities(entities, obs_name, scope, relationships)`: [UPDATED] Integrates extracted entities and explicit semantic relationships into the graph, with anti-hallucination logic for missing nodes.
 
 ### 2.2 `knowledge_queue.py` (The Persistence Buffer)
 
-**Purpose**: Gestisce una coda JSON su disco (`data/queue/`) per i compiti di arricchimento semantico.
+**Purpose**: Manages a JSON queue on disk (`data/queue/`) for semantic enrichment tasks.
 
 ### 2.3 `initiative.py` (The Initiative Engine)
 
-**Purpose**: Versione specializzata per la gestione delle proattività, ora integrata nel flusso a eventi del Gateway.
+**Purpose**: Specialized version for managing proactivity, now integrated into the Gateway's event-driven flow.
 
 ## 3. Distributed Workers (`/workers`)
 
-I worker sono processi indipendenti che estendono le capacità di Mnemosyne tramite il protocollo RPC.
+Workers are independent processes that extend Mnemosyne's capabilities via the RPC protocol.
 
 ### 3.1 `llm_worker.py` (The Knowledge Enricher)
 
-**Purpose**: Consuma la `KnowledgeQueue` per estrarre entità e topic tramite LLM (Ollama) e reintegrarli nel grafo tramite il Gateway.
+**Purpose**: Consumes the `KnowledgeQueue` to extract entities, topics, and **semantic relationships** via LLM and reintegrates them into the graph via the Gateway. Now returns a dual payload (Entities + Relationships).
 
 ### 3.2 `briefing_worker.py` (The Proactive Plugin)
 
-**Purpose**: Sottoscrive l'evento `NODE_ENERGIZED` e genera suggestioni proattive quando un concetto supera le soglie di attivazione.
+**Purpose**: Subscribes to the `NODE_ENERGIZED` event and generates proactive suggestions when a concept exceeds activation thresholds.
 
 ### 1.6 `feedback.py` (The Learning Layer)
 

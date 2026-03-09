@@ -29,6 +29,7 @@ For those who want to look under the hood or extend the system.
 - **[[Dev_Architecture_Overview]]**: Overview of core components.
 - **[[Dev_Gateway_FastAPI]]**: Details on the distributed HTTP bridge.
 - **[[Dev_Graph_Schema]]**: Documentation of the Neo4j database (Micro-Types and Relationships).
+- **[[Dev_Web_Integration]]**: [NEW] Guide for integrating Mnemosyne with external web applications.
 - **[[Dev_Plugin_Contract]]**: How to write new workers and plugins via Mnemosyne-RPC.
 
 ---

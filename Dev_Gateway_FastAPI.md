@@ -23,7 +23,7 @@ Handles large files via *Heuristic Chunking*. Archives the file physically and l
 ### Briefing & Search
 
 - `GET /briefing`: Returns the current hot topics.
-- `GET /search`: Performs semantic and structural searches. Delegata la logica al `GraphManager` tramite il metodo `semantic_search`, che gestisce il fallback: Exact Match -> (Vector Search) -> Neo4j Full-Text.
+- `GET /search`: Performs semantic and structural searches. Logic is delegated to `GraphManager` via the `semantic_search` method, which handles the fallback: Exact Match -> (Vector Search) -> Neo4j Full-Text.
 
 ### Universal Node CRUD (REST)
 
@@ -40,7 +40,7 @@ The Gateway allows managing specific nodes without LLM involvement:
 
 ### Environmental Variables (`.env`)
 
-Il Gateway carica automaticamente le variabili d'ambiente dal file `.env` all'avvio (tramite `python-dotenv`). Questo permette di gestire in modo sicuro configurazioni sensibili come `OPENAI_API_KEY` senza includerle nei file YAML di versione.
+The Gateway automatically loads environment variables from the `.env` file at startup (via `python-dotenv`). This allows for secure management of sensitive configurations like `OPENAI_API_KEY` without including them in versioned YAML files.
 
 ### Identity-to-Scope Mapping
 

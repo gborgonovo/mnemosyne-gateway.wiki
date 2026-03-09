@@ -15,8 +15,10 @@
 - [[Dev_Architecture_Overview]]
 - [[Dev_Gateway_FastAPI]]
 - [[Dev_Graph_Schema]]
+- [[Dev_Web_Integration]]
 - [[Dev_Core_Modules]]
 - [[Dev_Plugin_Contract]]
+- [[Dev_Utility_Scripts]]
 
 ---
 [[Home]]

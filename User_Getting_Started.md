@@ -52,17 +52,17 @@ echo "OPENAI_API_KEY=your_key_here" > .env
 
 ### 5. LLM Provider Modes
 
-Mnemosyne supporta 4 diverse modalità per i provider LLM (configurabili separatamente per `butler` e `embeddings` in `settings.yaml`):
+Mnemosyne supports 4 different modes for LLM providers (configurable separately for `butler` and `embeddings` in `settings.yaml`):
 
-| Modalità | Descrizione | Requisiti |
+| Mode | Description | Requirements |
 | :--- | :--- | :--- |
-| **`mock`** | Ideale per test e sviluppo veloce. Restituisce risposte predefinite e vettori deterministici senza chiamare nessuna AI esterna. | Nessuno. |
-| **`ollama`** | Esecuzione locale tramite Ollama. Massima privacy e nessun costo. | Ollama installato e model pulled (es. `ollama pull qwen2.5-coder`). |
-| **`openai`** | Utilizzo dell'API ufficiale di OpenAI. Massima potenza e zero carico locale. | `OPENAI_API_KEY` configurata nel file `.env`. |
-| **`remote`** | Connessione a qualsiasi endpoint compatibile con OpenAI (es. DeepSeek, vLLM, Azure). | Un `base_url` valido e l'eventuale API Key corrispondente. |
+| **`mock`** | Ideal for testing and rapid development. Returns predefined responses and deterministic vectors without calling any external AI. | None. |
+| **`ollama`** | Local execution via Ollama. Maximum privacy and zero cost. | Ollama installed and model pulled (e.g., `ollama pull qwen2.5-coder`). |
+| **`openai`** | Official OpenAI API. Maximum performance and zero local load. | `OPENAI_API_KEY` configured in the `.env` file. |
+| **`remote`** | Connection to any OpenAI-compatible endpoint (e.g., DeepSeek, vLLM, Azure). | A valid `base_url` and corresponding API Key if required. |
 
 **Enable Vector Search**:
-La ricerca semantica è ora gestita dal blocco `llm.embeddings`. Assicurati che `enabled: true` sia presente e che il provider scelto sia correttamente configurato.
+Semantic search is now managed by the `llm.embeddings` block. Ensure that `enabled: true` is present and that the chosen provider is correctly configured.
 
 ## 🚀 Running the System
 
