@@ -35,6 +35,16 @@ These scripts manage the background processes (Gateway and Workers).
 - **Workflow**: `stop.sh` -> `sleep 1` -> `start.sh` -> `sleep 5` -> `curl health check`.
 - **Validation**: Automatically performs a `GET /status` call and displays the JSON result to confirm the system is ready and correctly configured (e.g., verifying if the LLM provider is OpenAI or Ollama).
 
+### 1.4 `monitor.sh` [NEW]
+
+**Purpose**: A comprehensive terminal control panel for Mnemosyne.
+
+- **Status Check**: Verifies if the Gateway and Workers are running via PID files.
+- **Connectivity**: Checks if the API is reachable and reports the status of Neo4j and LLM providers.
+- **Graph Stats**: Queries the `/stats` endpoint to show total nodes, relationships, and graph density.
+- **Learning Queue**: Checks for pending observations waiting in `data/queue/`.
+- **Live Logs**: Shows the last few lines of `gateway.log` and `llm_worker.log` for quick debugging.
+
 ---
 
 ## 2. Data & Connectome Management
