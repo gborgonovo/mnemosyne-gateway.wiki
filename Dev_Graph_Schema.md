@@ -4,12 +4,12 @@ Mnemosyne uses Neo4j with a **Liquid Graph** approach. Instead of rigid ontologi
 
 ## Micro-Types (Labels)
 
-- `Entity`: Stable anchor nodes (People, Places, Tools).
-- `Topic`: Effeminate or conceptual semantic themes.
+- **`Topic`**: Universal node for concepts, people, tools, places, and digital resources (unifies the former `Entity` and `Resource` types). [UPDATED]
+- **`Project`**: Structural containers for related tasks and topics. [NEW]
 - `Goal`: Strategic goals (possess `deadline` and `priority`).
-- `Task`: Operational actions linked to Goals.
+- `Task`: Operational actions. Can exist independently of Goals. [UPDATED]
 - `Document` / `DocumentChunk`: For managing extended texts.
-- `Observation`: Episodic memory fragments linked to time.
+- `Observation`: Episodic memory fragments. Its raw text (`content`) is indexed for full-text search. [UPDATED]
 
 ## Relational Primitives
 
@@ -28,13 +28,12 @@ All relationships are weighted and influence heat propagation:
 ## Example Schema (Cypher)
 
 ```cypher
-// Creating an entity with private scope
-CREATE (e:Entity {name: "Mnemosyne Project", scope: "Private", activation_level: 1.0})
+// Creating a project with private scope
+CREATE (p:Project {name: "Project Ganaghello", scope: "Private", description: "Renovation of the farmhouse"})
 
-// Linking to a goal
-MATCH (e:Entity {name: "Mnemosyne Project"})
-CREATE (g:Goal {name: "Wiki Launch", deadline: "2026-03-01"})
-CREATE (e)-[:REQUIRES]->(g)
+// Linking a task to the project
+CREATE (t:Task {name: "Call the plumber", status: "todo", due_date: "2026-03-20"})
+CREATE (t)-[:PART_OF]->(p)
 ```
 
 ## Graph Logic (Energy Decay)

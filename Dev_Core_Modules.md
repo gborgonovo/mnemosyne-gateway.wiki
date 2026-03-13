@@ -23,6 +23,7 @@ This document provides a technical overview of the python modules and workers th
   - `add_document(title, chunks, scope)`: Ingests a Document and its constituent Chunks with structural links (`CONTAINS`, `NEXT_CHUNK`).
   - `_fuzzy_link_chunk(chunk_name, text, alias_map)`: Performs selective fuzzy matching to link chunks to existing Entities/Topics.
   - `get_all_aliases(scopes)`: Retrieves a mapping of aliases/names for fuzzy matching.
+  - `get_orphan_tasks(scopes)`: [NEW] Finds Task nodes with no relationships and `allow_orphan=false`.
   - `create_fulltext_index()`: [NEW] Initializes the Neo4j Lucene index for search fallback.
   - `search_nodes_fulltext(text, scopes, limit)`: Performs high-speed fuzzy search across all text properties of nodes.
   - `semantic_search(query, llm_provider, scopes, limit)`: [NEW] Orchestrates the 3-layer search strategy (Exact -> Vector -> Full-text).
@@ -69,6 +70,8 @@ The `butler/` package contains the relational and perceptive logic that previous
 
 **Purpose**: Specialized version for managing proactivity, now integrated into the Gateway's event-driven flow.
 
+- **Orphan Task Support**: [NEW] Now queries the graph for isolated tasks to prompt user contextualization.
+
 ## 3. Distributed Workers (`/workers`)
 
 Workers are independent processes that extend Mnemosyne's capabilities via the RPC protocol.
@@ -102,7 +105,9 @@ Workers are independent processes that extend Mnemosyne's capabilities via the R
   - `sanitize_duplicates()`: Merges nodes with identical names.
   - `check_deadlines()`: Scans for overdue/approaching tasks and goals, applying heat boosts to bring them to focus.
   - `check_dormant_projects()`: Detects abandoned high-connectivity projects and applies subtle activation boosts.
+  - `check_orphan_tasks()`: [NEW] Flags isolated tasks for the Initiative Engine to process.
   - `apply_temporal_decay()`: Triggers the attention model's decay.
+  - **Worker Status**: Now active as a background daemon thread in the Gateway. [NEW]
 
 ---
 
@@ -124,6 +129,7 @@ Workers are independent processes that extend Mnemosyne's capabilities via the R
   - `POST /ingest`: Massive ingestion endpoint for files (txt/md). Handled via background tasks.
   - `GET /briefing/longitudinal`: Returns historical analysis of trends and dormant projects.
   - `GET /stats`: Real-time graph statistics.
+  - `PATCH /nodes/{name}/allow_orphan`: [NEW] Silences future orphan warnings for a specific Task.
 
 ### 3.2 `legacy_cli.py` (The Command Line Bridge)
 
