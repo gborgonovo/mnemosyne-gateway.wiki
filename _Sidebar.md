@@ -7,18 +7,16 @@
 ### User Guide
 
 - [[User_Getting_Started]]
-- [[User_Dashboard_Guide]]
+- [[User_Obsidian_Integration]]
 - [[User_Integrations]]
 
 ### Developer Guide
 
 - [[Dev_Architecture_Overview]]
+- [[Dev_Core_Modules]]
 - [[Dev_Gateway_FastAPI]]
 - [[Dev_Graph_Schema]]
-- [[Dev_Web_Integration]]
-- [[Dev_Core_Modules]]
 - [[Dev_Plugin_Contract]]
-- [[Dev_Utility_Scripts]]
 
 ---
 [[Home]]

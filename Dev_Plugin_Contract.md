@@ -1,45 +1,46 @@
-# Developer Guide: Plugin Contract (Mnemosyne-RPC)
+# Developer Guide: Extending Mnemosyne
 
-Mnemosyne can be extended through external workers communicating via the **Mnemosyne-RPC** protocol over HTTP.
+Mnemosyne's architecture is designed for extension. The current extensibility model works through two mechanisms.
 
-## Worker Lifecycle
+## 1. Direct Module Extension
 
-### 1. Registration
+The simplest way to add behavior is to extend the core Python modules:
 
-Upon startup, a worker must register with the Gateway:
-`POST /register`
+- **New interaction signals**: Add a new weight to `attention.boost_weights` in `settings.yaml` and call `am.record_interaction(name, "your_signal")` from your code.
+- **Custom Gardener tasks**: Subclass or modify `workers/gardener.py` to add new periodic operations alongside decay, dormant resurfacing, and semantic edge discovery.
+- **New MCP tools**: Add tools to `gateway/mcp_app.py` following the existing pattern — each tool gets a name, description, and handler function.
 
-```json
-{
-  "worker_id": "my_enrichment_worker",
-  "capabilities": ["entity_extraction", "summarization"],
-  "endpoint": "http://localhost:5001/process"
-}
+## 2. REST API Integration
+
+Any external process can interact with Mnemosyne via the HTTP API:
+
+```bash
+# Query knowledge
+curl -H "X-API-Key: your_key" "http://localhost:4001/search?q=your+query"
+
+# Add an observation
+curl -X POST -H "X-API-Key: your_key" -H "Content-Type: application/json" \
+  -d '{"title": "Note", "content": "Content here"}' \
+  http://localhost:4001/observations
+
+# Get the thermal briefing
+curl -H "X-API-Key: your_key" http://localhost:4001/briefing
 ```
 
-### 2. Event Publishing (Pub/Sub)
+See [[Dev_Gateway_FastAPI]] for the full endpoint reference.
 
-The Gateway publishes events when significant facts occur in the Connectome. Subscribed workers receive a webhook at their endpoint.
+## 3. Open WebUI Integration
 
-### 3. Enrichment & Feedback
+The `integrations/open_webui/` directory contains a **Filter** and a **Tool** for deep integration with Open WebUI:
 
-The worker processes the data (e.g., uses an LLM to extract facts from an Observation) and returns the result to the Gateway:
-`POST /enrich`
+- **Filter** (`mnemosyne_function.py`): Silently injects memory context into every chat message and saves new observations after each response.
+- **Tool** (`mnemosyne_tool.py`): Allows the LLM to actively query Mnemosyne when it needs specific past information.
 
-```json
-{
-  "source_observation": "id_123",
-  "extracted_entities": [{"name": "Neo4j", "type": "Entity"}],
-  "confidence": 0.95
-}
-```
-
-## Best Practices
-
-- **Security**: If the Gateway has authentication enabled, workers must include the `X-API-Key` header in all requests (`/register`, `/enrich`).
-- **Resilience**: The Gateway will retry contacting the worker in case of timeout.
-- **Idempotency**: Ensure that processing the same event twice does not create duplicates in the graph.
-- **Scope Filters**: Workers must respect the scope sent in the event payload.
+See [[User_Integrations]] for setup instructions.
 
 ---
-[🏠 Home](Home) | [[Dev_Architecture_Overview]]
+
+> **Future direction**: A formal worker registration protocol (webhook-based event subscription) is planned for Horizon 2 to allow external processes to subscribe to graph events without polling.
+
+---
+*For architecture details, see [[Dev_Architecture_Overview]].*

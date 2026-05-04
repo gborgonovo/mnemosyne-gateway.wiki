@@ -1,96 +1,82 @@
-# User Guide: Getting Started
+# User Guide: Getting Started (v03)
 
-Welcome to Mnemosyne. This guide will help you set up your local cognitive partner in a few minutes.
+Welcome to Mnemosyne. The setup is minimal because the system is **File-First and Serverless** — no external databases or cloud services required.
 
-## 🛠️ Prerequisites
+## Prerequisites
 
-Before starting, ensure you have the following installed:
+1. **Python 3.10+** (Python 3.12 recommended)
+2. **Git**
+3. **Obsidian** (optional but recommended as your editor)
 
-1. **Python 3.10+**
-2. **Docker** (for Neo4j)
-3. **Ollama** (optional, for local LLM inference)
+---
 
-## ⚡ Quick Setup
+## Quick Setup
 
 ### 1. Clone the Repository
-
 ```bash
 git clone https://github.com/gborgonovo/mnemosyne-gateway.git
 cd mnemosyne-gateway
 ```
 
-### 2. Configure the Database (Neo4j)
-
-Mnemosyne uses Neo4j as its graph memory. Start it via Docker:
-
+### 2. Setup Environment
 ```bash
-docker run -d --name mnemosyne-db -p 7474:7474 -p 7687:7687 \
--e NEO4J_AUTH=neo4j/your_password \
-neo4j:latest
-```
-
-### 3. Setup Environment
-
-```bash
-python3.12 -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 4. Configuration & Secrets
-
-Mnemosyne uses a hybrid configuration system:
-
-1. **`config/settings.yaml`**: Main system architecture and thresholds.
-2. **`.env`**: (Optional) Sensitive keys like `OPENAI_API_KEY`.
-
-**Set up your secrets**:
-
+### 3. Configure
 ```bash
-echo "OPENAI_API_KEY=your_key_here" > .env
+cp config/settings.yaml.template config/settings.yaml
+cp config/api_keys.yaml.example config/api_keys.yaml
 ```
 
-### 5. LLM Provider Modes
+Edit `config/api_keys.yaml` to set your API key. Edit `config/settings.yaml` to configure LLM mode (defaults to `mock` — no LLM needed to start).
 
-Mnemosyne supports 4 different modes for LLM providers (configurable separately for `butler` and `embeddings` in `settings.yaml`):
+### 4. Create your Knowledge Base
+```bash
+mkdir knowledge
+```
 
-| Mode | Description | Requirements |
-| :--- | :--- | :--- |
-| **`mock`** | Ideal for testing and rapid development. Returns predefined responses and deterministic vectors without calling any external AI. | None. |
-| **`ollama`** | Local execution via Ollama. Maximum privacy and zero cost. | Ollama installed and model pulled (e.g., `ollama pull qwen2.5-coder`). |
-| **`openai`** | Official OpenAI API. Maximum performance and zero local load. | `OPENAI_API_KEY` configured in the `.env` file. |
-| **`remote`** | Connection to any OpenAI-compatible endpoint (e.g., DeepSeek, vLLM, Azure). | A valid `base_url` and corresponding API Key if required. |
+This is where you store your Markdown files. You can also point Obsidian to this folder.
 
-**Enable Vector Search**:
-Semantic search is now managed by the `llm.embeddings` block. Ensure that `enabled: true` is present and that the chosen provider is correctly configured.
+---
 
-## 🚀 Running the System
-
-Mnemosyne is a distributed system including a Gateway and several background Workers. To start everything safely and efficiently:
+## Running the System
 
 ```bash
-# Starts Gateway, LLMWorker, and BriefingWorker
 ./scripts/start.sh
 ```
 
-To stop the system:
+This starts the Gateway (HTTP + MCP) in the background. The File Watcher runs inside the Gateway process.
 
+### Verify
 ```bash
-./scripts/stop.sh
+curl http://localhost:4001/status
 ```
 
-## 🚦 Check Status
-
-You can verify that everything is running by opening the Gateway status page in your browser:
-[http://localhost:4001/status](http://localhost:4001/status)
-
-## 🛡️ Security (Optional)
-
-If you plan to access Mnemosyne from a different server or the internet:
-
-1. Create your key file: `cp config/api_keys.yaml.example config/api_keys.yaml`
-2. Edit `config/api_keys.yaml` to set your secrets.
-3. Use the header `X-API-Key: your_key` in your requests.
+Or run the diagnostic tool:
+```bash
+python3 gateway/diagnostic.py
+```
 
 ---
-*Now that the system is active, learn how to use it through the [[User_Dashboard_Guide]].*
+
+## Proactive Briefing
+To see what's currently "hot" in your memory:
+```bash
+python3 workers/briefing_worker.py
+```
+
+---
+
+## Connecting to Claude.ai
+
+Add Mnemosyne as a remote MCP server in your Claude.ai settings:
+- **URL**: `https://your-server/sse`
+- **Header**: `X-API-Key: your_key_here`
+
+See [[User_Integrations]] for detailed connection instructions.
+
+---
+*Now that your kernel is active, discover more about [[User_Obsidian_Integration]].*

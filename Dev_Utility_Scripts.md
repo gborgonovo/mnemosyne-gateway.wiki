@@ -85,7 +85,23 @@ These tools handle the Neo4j graph data and maintenance.
 
 **Purpose**: Iterates through all existing nodes in the graph and generates vector embeddings for those missing them. Essential after switching embedding models or importing data without embeddings.
 
-### 3.2 `fix_remote_scopes.py`
+### 3.2 `workers/gardener.py` (Manual Run)
+
+**Purpose**: Manually triggers Graph Hygiene cycles (deduplication, decay, etc.) without waiting for the background scheduler.
+
+- **Usage**:
+
+  ```bash
+  python3 workers/gardener.py
+  ```
+
+- **Features**:
+
+  - One-off execution.
+  - Automatically initializes indexes and configuration.
+  - Useful for debugging similarity logic or forcing cleanup after bulk imports.
+
+### 3.3 `fix_remote_scopes.py`
 
 **Purpose**: Utility to fix or migrate scope labels on nodes, ensuring hierarchical visibility works correctly after architectural changes.
 

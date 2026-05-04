@@ -1,60 +1,55 @@
-# Developer Guide: Gateway FastAPI
+# Developer Guide: Gateway & MCP Server
 
-The Gateway is the bridge between the Connectome and the outside world. It implements a set of REST APIs and serves as the hub for the **Mnemosyne-RPC** protocol.
+The Gateway in Mnemosyne v0.3 acts as a lightweight bridge. Its primary role is to expose the knowledge graph through two interfaces: a REST API and an MCP SSE server.
 
-## Main Functions
+## 1. The MCP Server (`gateway/mcp_app.py`)
 
-- **HTTP Bridge**: Exposes endpoints for adding observations, ingesting documents, and querying the graph.
-- **Privacy Enforcement**: Filters every database query by applying the *Knowledge Scopes* logic (Public, Internal, Private).
-- **Event Orchestrator**: Notifies registered workers when significant changes occur in the graph (e.g., `NODE_ENERGIZED`).
+This is the **primary interface** for AI agents. It follows the Model Context Protocol specification and allows agents to:
+- **Search knowledge**: Combines ChromaDB semantic search with KùzuDB thermal re-ranking.
+- **Read content**: Reads Markdown files directly from the `knowledge/` folder.
+- **Update metadata**: Modifies the YAML frontmatter of existing notes.
+- **Add observations, goals, tasks**: Creates new `.md` files on the fly.
+- **Trigger maintenance**: Runs gardening cycles on demand.
 
-## Key Endpoints
+**MCP tools exposed**: `query_knowledge`, `add_observation`, `get_memory_briefing`, `create_goal`, `create_task`, `update_task_status`, `update_knowledge_frontmatter`, `forget_knowledge_node`, `trigger_gardening_cycle`, `inspect_file_raw`, `debug_filesystem`, `get_system_status`.
 
-### Input Process
+**SSE endpoint**: `GET /sse` (transport for MCP clients).
 
-`POST /process_input`
-Receives raw text, saves it as an Observation, and responds immediately, delegating enrichment to the Knowledge Queue.
+## 2. The HTTP Gateway (`gateway/http_server.py`)
 
-### Document Ingestion
+A thin FastAPI application. The File Watcher runs **inside** this process to hold the exclusive KùzuDB writer lock.
 
-`POST /ingest`
-Handles large files via *Heuristic Chunking*. Archives the file physically and launches the semantic scanning process in the background.
+### REST Endpoints
 
-### Briefing & Search
+| Method | Path | Description |
+|---|---|---|
+| `GET` | `/status` | Health check |
+| `GET` | `/search?q=` | Semantic search (scope-filtered) |
+| `GET` | `/nodes/{name}` | Fetch a single node |
+| `GET` | `/graph/stats` | Node counts for KùzuDB and ChromaDB |
+| `GET` | `/briefing` | Hot nodes + dormant nodes (scope-aware) |
+| `GET` | `/briefing/longitudinal` | Dormant analysis grouped by type |
+| `POST` | `/observations` | Create an observation as a Markdown file |
+| `POST` | `/goals` | Create a goal as a Markdown file |
+| `POST` | `/tasks` | Create a task as a Markdown file |
+| `DELETE` | `/nodes/{name}` | Delete a node and its file |
 
-- `GET /briefing`: Returns the current hot topics.
-- `GET /search`: Performs semantic and structural searches. Logic is delegated to `GraphManager` via the `semantic_search` method, which handles the fallback: Exact Match -> (Vector Search) -> Neo4j Full-Text.
+## 3. Privacy & Scopes
 
-### Universal Node CRUD (REST)
-
-The Gateway allows managing specific nodes without LLM involvement:
-
-- `GET /nodes`: List nodes, filterable by `type`.
-- `GET /nodes/{name}`: Get detailed node properties.
-- `PUT /nodes/{name}`: Upsert a node (Create or Update).
-- `DELETE /nodes/{name}`: Delete a specific node.
-
----
-
-## Security & Configuration
-
-### Environmental Variables (`.env`)
-
-The Gateway automatically loads environment variables from the `.env` file at startup (via `python-dotenv`). This allows for secure management of sensitive configurations like `OPENAI_API_KEY` without including them in versioned YAML files.
-
-### Identity-to-Scope Mapping
-
-Authentication is managed via `config/api_keys.yaml`. Each key is tied to specific *Knowledge Scopes*:
+Privacy is enforced at the API key level via `config/api_keys.yaml`:
 
 ```yaml
-"service_key_123":
-  - Public
+"your_api_key":
+  - Private
   - Internal
+  - Public
 ```
 
-### Open Mode
+The Gateway filters all search and briefing results to the scopes allowed by the presented key.
 
-If `config/api_keys.yaml` is missing, the gateway enters **Open Mode**, allowing all access for local development ease.
+## 4. Architecture Note
+
+KùzuDB is a single-writer embedded database. Running the File Watcher inside the Gateway process (rather than as a separate process) is a deliberate design choice to avoid write lock conflicts. Do not run `workers/file_watcher.py` as a standalone process when the Gateway is active.
 
 ---
-*To dive deeper into the underlying data model, see [[Dev_Graph_Schema]].*
+*Next, see how [[Dev_Core_Modules]] implement the logic behind these interfaces.*

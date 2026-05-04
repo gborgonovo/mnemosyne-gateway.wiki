@@ -1,39 +1,30 @@
-# User Guide: Dashboard Guide
+# User Guide: Chat Interface
 
-The Mnemosyne Dashboard is the control panel for your extended mind. You can access it by running Streamlit:
+Mnemosyne includes a lightweight **Streamlit chat UI** (`mnemosyne-chat-ui/`) that provides a direct conversational interface with The Butler, backed by your knowledge graph.
+
+## Starting the Chat UI
 
 ```bash
-./.venv/bin/streamlit run interface/app.py
+cd mnemosyne-chat-ui
+pip install -r requirements.txt
+streamlit run app.py --server.port 8501 --server.address 0.0.0.0
 ```
 
-## 🕸️ Connectome Tab (Graph Visualizer)
+Then open `http://localhost:8501` in your browser.
 
-In this section, you can graphically explore your memory.
+> The Gateway must be running (`./scripts/start.sh`) before starting the chat UI.
 
-- **Search**: Enter a node name (e.g., "House Project") to center the graph. You will see semantic connections and link strengths.
-- **Dynamics**: The "hottest" (most active) nodes are those you speak about most often or that have upcoming deadlines.
+## Features
 
-## 💬 Chat Tab
+- **Persistent conversations**: Each session is saved to a local SQLite database (`chats.db`), so you can revisit past dialogues.
+- **Memory-aware responses**: The Butler queries your knowledge graph on every message, injecting relevant hot nodes and semantic context before generating a response.
+- **Sidebar history**: Previous conversations are listed in the sidebar for quick access.
 
-Interact directly with **The Butler**.
+## Primary Interface: MCP
 
-- Your words are processed and automatically saved in the graph.
-- The Butler uses the active context from the Connectome to provide relevant and personalized responses.
+The chat UI is a convenience tool for direct interaction. The **primary interface** for AI agents is the MCP server exposed at `/sse`. Claude.ai, Claude Desktop, and other MCP-compatible clients connect directly to Mnemosyne without the Streamlit UI.
 
-## 🧹 Gardener Tab
-
-The Gardener takes care of graph hygiene.
-
-- **Suggested Merges**: If the system finds duplicates (e.g., "B&B" and "Bed and Breakfast"), it will ask if you want to merge them.
-- **Maintenance**: One click to update deadlines and apply temporal decay (forgetting) to old information.
-
-## 📂 Documents Tab (Document Manager)
-
-This is your registry of sources.
-
-- **Upload**: Drag and drop `.txt` or `.md` files for massive ingestion.
-- **Archiving**: Documents are saved physically in `data/storage/documents/`.
-- **Deep Delete**: If you delete a document, Mnemosyne removes both the physical file and all associated nodes in the graph to avoid "noise."
+See [[User_Integrations]] for how to connect Claude.ai and other agents.
 
 ---
 *Want to use Mnemosyne with external apps? See [[User_Integrations]].*

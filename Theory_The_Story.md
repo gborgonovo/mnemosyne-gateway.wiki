@@ -16,7 +16,7 @@ The goal was to create a system capable of:
 
 To realize this vision, the system is divided into two entities:
 
-- **Mnemosyne (The Silent Brain)**: The infrastructure. A relational graph (*Connectome*) based on Neo4j that manages semantic heat and connections.
+- **Mnemosyne (The Silent Brain)**: The infrastructure. A *Liquid Graph* (Connectome) built on KùzuDB and ChromaDB that manages semantic heat, connections, and temporal decay.
 - **The Butler (The Voice)**: The relational layer. The personality that translates the state of the graph into human interactions, acting as an MCP server or via the Gateway.
 
 ## 3. From App to Middleware
@@ -28,4 +28,4 @@ Initially conceived as a monolith, Mnemosyne has evolved into a **Headless Cogni
 - A **Knowledge Queue** ensures the system can "think" without blocking the conversation.
 
 ---
-*This narrative reflects the project vision as of February 2026. For more on the philosophy of the name, see [[Theory_Ghiandola_Semantica]].*
+*This narrative reflects the project vision as of February 2026. For more on the philosophy of the name, see [[Theory_Semantic_Gland]].*
