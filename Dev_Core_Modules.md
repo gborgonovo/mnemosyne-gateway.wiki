@@ -1,152 +1,125 @@
-# Module Documentation
+# Module Documentation (v03)
 
-This document provides a technical overview of the python modules and workers that constitute the Mnemosyne architecture. It is intended for developers and maintainers of the project.
+This document provides a technical overview of the Python modules that constitute the Hybrid File-First Mnemosyne architecture.
 
 ---
 
 ## 1. Core Modules (`/core`)
 
-### 1.1 `graph_manager.py` (The Connectome Interface)
+### 1.1 `kuzu_manager.py` (The Topological Brain)
+**Purpose**: Manages the embedded Graph Database (KùzuDB). Source of truth for the *Liquid Graph* and the *Attention Model*.
 
-**Purpose**: Manages all direct interactions with the Neo4j graph database. It is now strictly **LLM-Free**, handling only node management, relationships, and Scope filtering.
+**Node schema**:
+| Field | Type | Description |
+|---|---|---|
+| `name` | STRING (PK) | Normalized key |
+| `display_name` | STRING | Original casing |
+| `activation` | DOUBLE | Heat [0.0, 1.0] |
+| `node_type` | STRING | Node, Goal, Task, Observation |
+| `scope` | STRING | Private, Internal, Public |
+| `last_interaction` | DOUBLE | Unix timestamp of last direct interaction |
+| `last_decay_applied` | DOUBLE | Timestamp of last decay (enables retroactive correction) |
+| `interaction_count` | INT64 | Historical interaction count |
 
-- **Main Class**: `GraphManager`
+**Key methods**:
+- `add_node(name, initial_activation, node_type, scope)`: Creates or merges a node with full metadata.
+- `add_edge(source, target, type, weight)`: Creates relationships (Wikilinks or semantic).
+- `get_active_nodes(threshold, scopes)`: Returns hot nodes, optionally filtered by scope.
+- `get_dormant_nodes(scopes, min_interactions, days_node, days_goal_task)`: Returns historically active nodes that have gone quiet.
+- `update_interaction(name, boost, update_timestamp)`: Applies a heat boost; optionally updates `last_interaction` and `interaction_count`.
+- `update_node_metadata(name, node_type, scope)`: Syncs frontmatter fields without touching activation.
+- `apply_decay_per_node(decay_rates)`: Applies type-specific, time-proportional decay retroactively using `last_decay_applied`.
+
+**Schema migration**: On startup, if the Node table exists with an older schema, `_migrate_schema()` adds missing columns automatically without data loss.
+
+### 1.2 `vector_store.py` (The Semantic Gland)
+**Purpose**: Manages the embedded Vector Database (ChromaDB). Allows finding knowledge based on meaning rather than keywords.
+- **Main Class**: `VectorStore`
 - **Key Methods**:
-  - `add_node(name, primary_label, properties, scope)`: Creates or updates a node within a specific Knowledge Scope.
-  - `get_node(name, scopes)`: Retrieves a node, respecting hierarchical visibility.
-  - `update_node_properties(name, properties, scopes)`: Safely updates properties on a node.
-  - `delete_node(name, scopes)`: Physically removes a node and its relationships from the graph.
-  - `get_neighbors(name, scopes)`: Returns connected nodes within the allowed scopes.
-  - `get_active_nodes(threshold, scopes)`: Returns active context filtered by scope.
-  - `get_dormant_projects(threshold_days, limit, scopes)`: Identifies historically high-heat nodes that have been inactive.
-  - `get_temporal_trends(days_ago, limit, scopes)`: Extracts nodes active/created within a specific time window.
-  - `add_document(title, chunks, scope)`: Ingests a Document and its constituent Chunks with structural links (`CONTAINS`, `NEXT_CHUNK`).
-  - `_fuzzy_link_chunk(chunk_name, text, alias_map)`: Performs selective fuzzy matching to link chunks to existing Entities/Topics.
-  - `get_all_aliases(scopes)`: Retrieves a mapping of aliases/names for fuzzy matching.
-  - `get_orphan_tasks(scopes)`: [NEW] Finds Task nodes with no relationships and `allow_orphan=false`.
-  - `create_fulltext_index()`: [NEW] Initializes the Neo4j Lucene index for search fallback.
-  - `search_nodes_fulltext(text, scopes, limit)`: Performs high-speed fuzzy search across all text properties of nodes.
-  - `semantic_search(query, llm_provider, scopes, limit)`: [NEW] Orchestrates the 3-layer search strategy (Exact -> Vector -> Full-text).
-  - `_extract_primary_type(labels)`: [NEW] Dynamic helper to identify the main type of a node by filtering out scope and administrative labels.
+  - `upsert_node(name, text, metadata)`: Indexes the content of a Markdown file.
+  - `semantic_search(query, scopes, limit)`: Performs a vector search; returns nodes with original casing preserved.
+  - `find_similar_nodes(node_name, similarity_threshold, limit)`: Returns nodes semantically similar to a given node (used by Gardener for edge discovery).
 
-### 1.2 `attention.py` (The Metabolic Engine)
+### 1.3 `attention.py` (The High-Level Controller)
+**Purpose**: Orchestrates the interaction between user/AI stimuli and the topological graph.
 
-**Purpose**: Implements the Graph Attention Mechanism. It governs how energy flows through the graph, simulating focus, memory decay, and spreading activation.
+**Key methods**:
+- `record_interaction(node_name, interaction_type)`: Applies a boost based on interaction type (`file_edit`, `mcp_query`, `proximity`) and triggers proximity propagation to neighbors.
+- `_propagate_proximity(source_node_name)`: Applies a small boost to direct neighbors, weighted by edge weight. Does not update timestamps.
+- `stimulate(node_names, interaction_type)`: Convenience wrapper for `record_interaction`.
+- `apply_decay()`: Delegates to `kuzu_mgr.apply_decay_per_node()` with configured per-type rates.
+- `resurface_dormant(scopes)`: Applies a small boost to dormant nodes (capped at `dormant_ceiling`) to surface them in the briefing.
 
-- **Main Class**: `AttentionModel`
-- **Key Methods**:
-  - `stimulate(node_names, boost_amount)`: Injects "heat" into specific nodes (e.g., when mentioned).
-  - `propagate()`: Conducts activation from hot nodes to their neighbors, attenuated by relationship weights.
-  - `apply_decay()`: Gradually lowers activation levels across all nodes (forgetting).
-    - Features **Differential Decay**: Goals and active Tasks decay slower than standard topics.
-  - `attenuation`: Implements severe backward propagation penalty (x0.1) for `MENTIONED_IN` relationships (Semantic Firewall).
-
-### 1.3 `chunking.py` (The Document Parser) [NEW]
-
-**Purpose**: Implements zero-LLM text splitting. It uses structural heuristics to divide large documents into manageable chunks without saturating resources.
-
-- **Main Class**: `HeuristicChunker`
-- **Key Methods**:
-  - `chunk_text(text)`: Splits text into semantic paragraphs with overlap to maintain context.
-  - `_hard_split(text)`: Handles excessively long paragraphs by breaking them at sentence boundaries or spaces.
-
-## 2. Butler Layer (`/butler`)
-
-The `butler/` package contains the relational and perceptive logic that previously resided in the core.
-
-### 2.1 `perception.py` (The Input Gateway)
-
-**Purpose**: Handles initial integration of observations and entities.
-
-- **Key Methods**:
-  - `create_observation(text, scope)`: Creates an episodic memory anchor.
-  - `integrate_entities(entities, obs_name, scope, relationships)`: [UPDATED] Integrates extracted entities and explicit semantic relationships into the graph, with anti-hallucination logic for missing nodes.
-
-### 2.2 `knowledge_queue.py` (The Persistence Buffer)
-
-**Purpose**: Manages a JSON queue on disk (`data/queue/`) for semantic enrichment tasks.
-
-### 2.3 `initiative.py` (The Initiative Engine)
-
-**Purpose**: Specialized version for managing proactivity, now integrated into the Gateway's event-driven flow.
-
-- **Orphan Task Support**: [NEW] Now queries the graph for isolated tasks to prompt user contextualization.
-
-## 3. Distributed Workers (`/workers`)
-
-Workers are independent processes that extend Mnemosyne's capabilities via the RPC protocol.
-
-### 3.1 `llm_worker.py` (The Knowledge Enricher)
-
-**Purpose**: Consumes the `KnowledgeQueue` to extract entities, topics, and **semantic relationships** via LLM and reintegrates them into the graph via the Gateway. Now returns a dual payload (Entities + Relationships).
-
-### 3.2 `briefing_worker.py` (The Proactive Plugin)
-
-**Purpose**: Subscribes to the `NODE_ENERGIZED` event and generates proactive suggestions when a concept exceeds activation thresholds.
-
-### 1.6 `feedback.py` (The Learning Layer)
-
-**Purpose**: Captures user interactions (like 👍/👎) to adjust the weights of relationships over time.
-
-- **Main Class**: `FeedbackManager`
-- **Key Methods**:
-  - `record_feedback(source, target, score)`: Updates the `feedback_score` property on relationships. High scores increase the probability of future initiatives; negative scores suppress them.
+**Configured boost weights** (in `settings.yaml → attention.boost_weights`):
+- `file_edit`: 0.6
+- `mcp_query`: 0.2
+- `proximity`: 0.05
 
 ---
 
-## 2. Background Workers (`/workers`)
+## 2. Intelligence Layer (`/butler`)
 
-### 4.1 `gardener.py` (The Hygiene Worker)
+### 2.1 `initiative.py` (Initiative Engine)
+**Purpose**: Decides when the system should be proactive.
+- **Logic**: Scans KùzuDB for hot nodes and looks for cold neighbors that provide important context. Scope-aware: only considers nodes within allowed scopes.
+- **Key methods**:
+  - `get_proactive_context(scopes)`: Returns a text summary of hot→cold connections for LLM injection.
+  - `generate_initiatives(scopes)`: Returns structured initiative dicts for the briefing worker.
 
-**Purpose**: Operates as a "Timid Gardener" in the background, performing maintenance tasks that don't require immediate user attention but are vital for long-term health. It also implements the **TimeWatcher** logic for Proactive Planning.
-
-- **Main Methods**:
-  - `run_once()`: Executes a full gardening cycle.
-  - `sanitize_duplicates()`: Merges nodes with identical names.
-  - `check_deadlines()`: Scans for overdue/approaching tasks and goals, applying heat boosts to bring them to focus.
-  - `check_dormant_projects()`: Detects abandoned high-connectivity projects and applies subtle activation boosts.
-  - `check_orphan_tasks()`: [NEW] Flags isolated tasks for the Initiative Engine to process.
-  - `apply_temporal_decay()`: Triggers the attention model's decay.
-  - **Worker Status**: Now active as a background daemon thread in the Gateway. [NEW]
+### 2.2 `llm.py` (LLM Provider)
+**Purpose**: A simple abstraction to interact with local (Ollama) or remote (OpenAI-compatible) LLMs. Modes: `mock`, `ollama`, `openai`, `remote`.
 
 ---
 
-## 3. Gateway Layer (`/gateway`)
+## 3. Automation Layer (`/workers`)
 
-### 3.1 `http_server.py` (The API Bridge)
+### 3.1 `file_watcher.py` (The Ground Truth Sync)
+**Purpose**: A watchdog daemon that monitors the `knowledge/` directory.
+- On file creation/modification: parses Markdown, extracts YAML frontmatter and `[[Wikilinks]]`, updates KùzuDB and ChromaDB, and records a `file_edit` interaction (boost +0.6, timestamp updated).
+- **Cold Boot**: On startup, syncs all existing files *without* applying activation boosts — only metadata (node_type, scope, links) is updated. Heat is preserved from the previous state.
+- Accepts an optional `am` (AttentionModel) parameter to delegate interaction recording.
 
-**Purpose**: Exposes Mnemosyne core functionality as a REST API using FastAPI. This allows remote applications (like OpenClaw in Docker or Open WebUI) to interact with the memory.
+### 3.2 `briefing_worker.py` (The Assistant Interface)
+**Purpose**: A CLI utility that prints the current hot themes and proactive suggestions from the Initiative Engine.
 
-- **Endpoints**:
-  - `GET /status`: Health check for Neo4j and EventBus.
-  - `POST /add`: Submits a new observation into a specific scope.
-  - `GET /search`: Semantic search with scope-aware filtering. Uses **Hybrid Fallback** (Exact -> Full-Text).
-  - **Universal Node CRUD**: [NEW] `GET /nodes`, `GET /nodes/{name}`, `PUT /nodes/{name}`, `DELETE /nodes/{name}` for direct graph management.
-  - `GET /briefing`: Fetches suggestions generated by `BriefingWorker`.
-  - `POST /rpc`: Gateway for internal signaling between workers.
-  - `POST /register`: Handshake for external plugins/workers.
-  - `POST /share`: Promotes a node from one scope to another.
-  - `POST /ingest`: Massive ingestion endpoint for files (txt/md). Handled via background tasks.
-  - `GET /briefing/longitudinal`: Returns historical analysis of trends and dormant projects.
-  - `GET /stats`: Real-time graph statistics.
-  - `PATCH /nodes/{name}/allow_orphan`: [NEW] Silences future orphan warnings for a specific Task.
-
-### 3.2 `legacy_cli.py` (The Command Line Bridge)
-
-**Purpose**: Provides a shell interface for Mnemosyne, used by the skill scripts for direct host-side execution and testing.
+### 3.3 `gardener.py` (The Maintenance Daemon)
+**Purpose**: Executes three operations each cycle (default: every hour):
+1. **Differential decay**: calls `am.apply_decay()` — per-type, retroactive for downtime.
+2. **Dormant resurfacing**: calls `am.resurface_dormant()` — small boost to historically active but now cold nodes.
+3. **Semantic edge discovery**: for each hot node, queries ChromaDB for similar nodes (≥ 0.85 similarity) and creates `SEMANTICALLY_RELATED` edges in KùzuDB with weight = similarity score.
 
 ---
 
-## 4. Integrations (`/integrations`)
+## 4. Gateway Layer (`/gateway`)
 
-### 4.1 `openclaw/`
+### 4.1 `http_server.py`
+**Purpose**: Thin FastAPI bridge. Endpoints:
+- `GET /status`: Health check.
+- `GET /search?q=`: Semantic search (scope-filtered).
+- `GET /nodes/{name}`: Fetch a single node.
+- `GET /briefing`: Hot nodes + dormant nodes (scope-aware).
+- `GET /briefing/longitudinal`: Dormant analysis grouped by type (Goal, Task, Node).
+- `GET /graph/stats`: Node counts for KùzuDB and ChromaDB.
+- `POST /observations`, `POST /goals`, `POST /tasks`: Create entities as Markdown files.
+- `DELETE /nodes/{name}`: Delete a node file.
 
-**Purpose**: Contains the OpenClaw skill package. These shell scripts (`add.sh`, `query.sh`, etc.) use `curl` to talk to the Mnemosyne Gateway, providing the agent with long-term memory capabilities.
+### 4.2 `mcp_app.py`
+**Purpose**: Primary interface for AI Agents via Model Context Protocol (SSE transport). Tools exposed: `query_knowledge`, `add_observation`, `get_memory_briefing`, `create_goal`, `create_task`, `update_task_status`, `update_knowledge_frontmatter`, `forget_knowledge_node`, `trigger_gardening_cycle`, `inspect_file_raw`, `debug_filesystem`, `get_system_status`.
 
 ---
 
-## 5. Visualizer (`/interface`)
+## 5. Scripts
 
-### 5.1 `app.py` (The Streamlit Dashboard)
+### `scripts/simulate_decay.py`
+**Purpose**: Visualizes decay curves for all node types using current `settings.yaml` parameters. Useful for tuning decay rates without running the full system.
 
-**Purpose**: A secondary visualization tool for the Connectome. It provides a real-time heatmap of node activations and allows manual graph management and history browsing.
+```bash
+python3 scripts/simulate_decay.py
+```
+
+---
+
+## 6. Verification Tools
+
+### `diagnostic.py`
+**Purpose**: Health-check script that validates connectivity of File System, KùzuDB, and ChromaDB.
