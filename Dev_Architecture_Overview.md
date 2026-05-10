@@ -20,13 +20,18 @@ graph TD
     FS -->|Watch Event| FW[File Watcher]
     FW -->|Sync Topology| KDB[(KùzuDB)]
     FW -->|Sync Vector| CDB[(ChromaDB)]
-    
+    FW -->|Enqueue if no relations:| EQ[Enrichment Queue]
+    EQ -->|extract_entities| LLM[LLM Provider]
+    LLM -->|writes relations: to file| FS
+
     Agent([AI Agent / OpenClaw]) -->|MCP Tool Call| GW[Gateway / MCP Server]
     GW <-->|Thermal Check| KDB
     GW <-->|Semantic Search| CDB
     GW -->|Read Content| FS
     GW -->|Final Answer| Agent
 ```
+
+> File Watcher, Enrichment Queue/Thread, and LLM Provider all run **in-process** inside the Gateway (same Python process, no inter-process communication).
 
 ## Security & Scopes
 

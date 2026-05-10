@@ -85,6 +85,10 @@ This document provides a technical overview of the Python modules that constitut
 
 **Typed relations**: after processing `[[WikiLinks]]`, the watcher reads `relations:` from the frontmatter and calls `kuzu_mgr.add_edge()` for each entry, creating persistent typed edges (`PART_OF`, `MANAGES`, etc.).
 
+**LLM enrichment** (background thread): `WikiSyncHandler` accepts an optional `llm` parameter (a `LLMProvider` instance). After each `_sync_file`, if the file has no `relations:` in frontmatter and body > 150 chars (and is not an Observation), the file is queued for enrichment. A daemon thread calls `llm.extract_entities(body)`, filters the returned relationships to those where `source == this node`, and writes them as `relations:` into the frontmatter. The write triggers a new `on_modified` event, which syncs the new edges to KùzuDB. Cold boot does not enqueue files. Files with `relations:` already present are never re-enriched.
+
+> `workers/llm_worker.py` (the old standalone PluginBase/HTTP worker) is superseded by this mechanism and is no longer launched by `start.sh`.
+
 ### 3.2 `briefing_worker.py` (The Assistant Interface)
 **Purpose**: A CLI utility that prints the current hot themes and proactive suggestions from the Initiative Engine.
 
