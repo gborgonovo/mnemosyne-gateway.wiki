@@ -21,12 +21,20 @@ Every entry in your `knowledge/` directory maps to a row in this table.
 
 ### 2. Relationship Table (`RELATES`)
 
-This table connects nodes based on `[[Wikilinks]]` in the Markdown content, and `SEMANTICALLY_RELATED` edges discovered by the Gardener.
-
 | Property | Type | Description |
 |---|---|---|
-| `type` | STRING | `LINKED_TO`, `SEMANTICALLY_RELATED`, etc. |
-| `weight` | DOUBLE | Influences heat propagation (1.0 for wikilinks, cosine similarity for semantic) |
+| `type` | STRING | Edge type string (see below) |
+| `weight` | DOUBLE | Influences heat propagation |
+
+Three categories of edges exist, each with a different source of truth and lifetime:
+
+| Category | Types | Source | Weight | Persistent? |
+|---|---|---|---|---|
+| **WikiLinks** | `LINKED_TO` | `[[WikiLink]]` syntax in file body | 1.0 | Yes — file is source of truth |
+| **Typed relations** | `PART_OF`, `BELONGS_TO`, `REQUIRES`, `MANAGES`, `IS_A`, `RELATED_TO`, … | `relations:` list in frontmatter YAML | 1.0 | Yes — frontmatter is source of truth |
+| **Semantic** | `SEMANTICALLY_RELATED` | Gardener (ChromaDB similarity ≥ 0.85) | cosine similarity | No — recomputed each cycle, lost on DB rebuild |
+
+**Typed relations** are the recommended way to express explicit structural relationships (e.g. a Task `PART_OF` a Goal, a Person `MANAGES` a Project). They survive full database rebuilds because the File Watcher reads the `relations:` frontmatter field on every sync and recreates the corresponding KuzuDB edges.
 
 ---
 

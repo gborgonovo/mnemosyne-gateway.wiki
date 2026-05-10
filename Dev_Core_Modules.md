@@ -79,6 +79,12 @@ This document provides a technical overview of the Python modules that constitut
 - **Cold Boot**: On startup, syncs all existing files *without* applying activation boosts — only metadata (node_type, scope, links) is updated. Heat is preserved from the previous state.
 - Accepts an optional `am` (AttentionModel) parameter to delegate interaction recording.
 
+**Frontmatter injection**: if a file has no frontmatter (bare markdown), the watcher writes default frontmatter (`title`, `type`, `scope`, `created_at` from file mtime) on first sync.
+
+**Folder defaults** (`_defaults.yaml`): if the file's parent directory contains a `_defaults.yaml`, its keys are merged into the frontmatter before system defaults. This allows per-project defaults (e.g. `project: Ganaghello`, `scope: Private`) without repeating them in every file.
+
+**Typed relations**: after processing `[[WikiLinks]]`, the watcher reads `relations:` from the frontmatter and calls `kuzu_mgr.add_edge()` for each entry, creating persistent typed edges (`PART_OF`, `MANAGES`, etc.).
+
 ### 3.2 `briefing_worker.py` (The Assistant Interface)
 **Purpose**: A CLI utility that prints the current hot themes and proactive suggestions from the Initiative Engine.
 
@@ -104,7 +110,20 @@ This document provides a technical overview of the Python modules that constitut
 - `DELETE /nodes/{name}`: Delete a node file.
 
 ### 4.2 `mcp_app.py`
-**Purpose**: Primary interface for AI Agents via Model Context Protocol (SSE transport). Tools exposed: `query_knowledge`, `add_observation`, `get_memory_briefing`, `create_goal`, `create_task`, `update_task_status`, `update_knowledge_frontmatter`, `forget_knowledge_node`, `trigger_gardening_cycle`, `inspect_file_raw`, `debug_filesystem`, `get_system_status`.
+**Purpose**: Primary interface for AI Agents via Model Context Protocol (SSE transport).
+
+**Tools exposed**:
+- *Retrieval*: `query_knowledge`, `get_memory_briefing`, `get_system_status`
+- *Authoring*: `add_observation`, `create_node`, `create_goal`, `create_task`
+- *Editing*: `update_task_status`, `update_knowledge_frontmatter`, `forget_knowledge_node`
+- *Project management*: `list_projects`, `create_project`, `update_project`
+- *Diagnostics*: `trigger_gardening_cycle`, `inspect_file_raw`, `debug_filesystem`
+
+**Create tools** (`create_node`, `create_goal`, `create_task`) share common parameters:
+- `folder`: places the file in `knowledge/<folder>/` and inherits that folder's `_defaults.yaml`
+- `relations`: comma-separated `"Target:TYPE"` pairs (e.g. `"MyGoal:PART_OF,Giorgio:MANAGES"`), written to frontmatter and synced to KuzuDB by the File Watcher
+
+**`_parse_relations(relations_str)`**: internal helper that converts the `relations` string to the YAML list format stored in frontmatter.
 
 ---
 
