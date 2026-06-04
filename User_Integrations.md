@@ -34,6 +34,31 @@ Add to your Claude Desktop MCP config file:
 
 ---
 
+## Claude Code (Auto-Memory Hook)
+
+Claude Code can automatically mirror its long-term memory to Mnemosyne via a `PostToolUse` hook. Every memory file Claude Code writes gets synced to `knowledge/Sistema/Claude_Code/` (scope `Private`) through the `POST /nodes` REST endpoint.
+
+**Setup:**
+
+1. Copy `~/.claude/hooks/sync_memory_to_mnemosyne.py` to your machine.
+2. Add to `~/.claude/settings.json`:
+
+```json
+{
+  "env": { "MNEMOSYNE_API_KEY": "your_key" },
+  "hooks": {
+    "PostToolUse": [{
+      "matcher": "Write",
+      "hooks": [{ "type": "command", "command": "python3 ~/.claude/hooks/sync_memory_to_mnemosyne.py", "timeout": 10 }]
+    }]
+  }
+}
+```
+
+The hook runs silently after every file write, exits 0 on any error, and never blocks Claude. See `integrations/claude_code_hook.md` for full documentation.
+
+---
+
 ## Open WebUI Integration
 
 Deeply integrate Mnemosyne into Open WebUI via two components in `integrations/open_webui/`:

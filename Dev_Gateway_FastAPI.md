@@ -29,6 +29,7 @@ A thin FastAPI application. The File Watcher runs **inside** this process to hol
 | `GET` | `/graph/stats` | Node counts for KùzuDB and ChromaDB |
 | `GET` | `/briefing` | Hot nodes + dormant nodes (scope-aware) |
 | `GET` | `/briefing/longitudinal` | Dormant analysis grouped by type |
+| `POST` | `/nodes` | Upsert a generic node (create or update); preserves existing frontmatter on update |
 | `POST` | `/observations` | Create an observation as a Markdown file |
 | `POST` | `/goals` | Create a goal as a Markdown file |
 | `POST` | `/tasks` | Create a task as a Markdown file |
