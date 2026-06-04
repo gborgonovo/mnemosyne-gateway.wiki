@@ -13,8 +13,9 @@ Every entry in your `knowledge/` directory maps to a row in this table.
 | `name` | STRING (Primary Key) | Normalized key (lowercase, underscores) |
 | `display_name` | STRING | Original casing for display |
 | `activation` | DOUBLE | Current thermal heat [0.0, 1.0] |
-| `node_type` | STRING | `Node`, `Goal`, `Task`, `Observation` |
+| `node_type` | STRING | `Node`, `Goal`, `Task`, `Observation`, `Journal`, `Reference` |
 | `scope` | STRING | `Private`, `Internal`, `Public` |
+| `project` | STRING | Project namespace, inherited from the folder's `_defaults.yaml` (empty if none) |
 | `last_interaction` | DOUBLE | Unix timestamp of last direct interaction |
 | `last_decay_applied` | DOUBLE | Timestamp of last decay (enables retroactive correction) |
 | `interaction_count` | INT64 | Total historical interaction count |
@@ -44,9 +45,15 @@ Heat (`activation`) is not stored in the Markdown files to avoid constant disk w
 
 - **Stimulation**: Interaction events boost activation: `file_edit` (+0.6), `mcp_query` (+0.2), `proximity` (+0.05 × edge weight).
 - **Propagation**: Heat flows through `RELATES` edges to neighboring nodes after each direct interaction.
-- **Decay**: The Gardener applies differential per-type decay proportional to real elapsed time, using `last_decay_applied` for retroactive correction on restarts.
+- **Decay**: The Gardener applies differential per-type decay proportional to real elapsed time, using `last_decay_applied` for retroactive correction on restarts. Rates per `node_type` live in `config/settings.yaml` (`attention.decay_rates`); e.g. `Journal` decays with a ~40-day half-life, between a Topic (~11 days) and a Task (~2 months). `Reference` nodes are evergreen and never decay.
 
 See [[Theory_Liquid_Graph]] for a full explanation of the attention model.
+
+---
+
+## Project Namespace
+
+The `project` column makes the folder a **queryable namespace**. The File Watcher reads `project` from the frontmatter — which inherits it from the folder's `_defaults.yaml` — and writes it onto the node on every sync. `get_active_nodes()` and `get_dormant_nodes()` accept an optional `project` filter, which powers the `GET /briefing/{project}` endpoint (see [[Dev_Gateway_FastAPI]]). Project is orthogonal to `scope`: scope controls visibility, project groups related work.
 
 ---
 

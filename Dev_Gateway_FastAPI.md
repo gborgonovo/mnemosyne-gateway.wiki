@@ -28,12 +28,22 @@ A thin FastAPI application. The File Watcher runs **inside** this process to hol
 | `GET` | `/nodes/{name}` | Fetch a single node |
 | `GET` | `/graph/stats` | Node counts for KùzuDB and ChromaDB |
 | `GET` | `/briefing` | Hot nodes + dormant nodes (scope-aware) |
-| `GET` | `/briefing/longitudinal` | Dormant analysis grouped by type |
+| `GET` | `/briefing/longitudinal` | Dormant analysis grouped by type (`Goal`/`Task`/`Node`/`Journal`) |
+| `GET` | `/briefing/{project}` | Briefing scoped to a single project (hot + dormant) |
 | `POST` | `/nodes` | Upsert a generic node (create or update); preserves existing frontmatter on update |
 | `POST` | `/observations` | Create an observation as a Markdown file |
 | `POST` | `/goals` | Create a goal as a Markdown file |
 | `POST` | `/tasks` | Create a task as a Markdown file |
 | `DELETE` | `/nodes/{name}` | Delete a node and its file |
+
+#### Create payload fields (`/nodes`, `/goals`, `/tasks`)
+
+- **`folder`** (optional, all three): writes the file into the `knowledge/<folder>/` subdirectory instead of the root. The folder must already exist, otherwise the request returns `400`. The node then inherits any `project`/`scope` defaults from that folder's `_defaults.yaml`.
+- **`goal_name`** (`/tasks`, optional): when set, the task body gets a `**Linked Goal:** [[...]]` wikilink; when omitted, the task stands alone.
+
+#### Project-scoped briefing
+
+`GET /briefing/{project}` reuses the standard briefing logic but filters on the node `project` property (see [[Dev_Graph_Schema]]). It returns only nodes whose `project` matches the path segment; an unknown project yields empty lists. The route is declared after `/briefing/longitudinal` so the static path always wins over the `{project}` parameter.
 
 ## 3. Privacy & Scopes
 
